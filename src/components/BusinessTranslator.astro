@@ -1,0 +1,51 @@
+---
+import { Image } from "astro:assets";
+import businessTranslatorIcons from "../assets/images/business-translator-icons.png";
+
+const pairs = [
+  {
+    says: "«Мы вроде работаем, но не понимаем, где именно теряем время и деньги — в отчётах, в переписке, в ручных процессах».",
+    does: "Разбираем процессы по шагам, находим узкие места и точки, где автоматизация даст максимальный эффект — до того, как что-то внедрять.",
+  },
+  {
+    says: "«Менеджеры зарываются в ручных отчётах, а заявки теряются в мессенджерах».",
+    does: "Настраиваем приём и обработку заявок, автоматическую отправку данных в CRM и сводки без ручного сбора — без необходимости расширять штат администраторов под растущий поток обращений.",
+  },
+  {
+    says: "«У нас тонны регламентов и материалов, но сотрудники ничего не могут в них найти».",
+    does: "Собираем разрозненные материалы в единую структурированную базу с быстрым поиском.",
+  },
+];
+---
+
+<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+  <h2 class="text-3xl font-bold">Вы ставите задачу на языке бизнеса — мы собираем её в цифре</h2>
+
+  <div class="mt-8 flex flex-col gap-8 lg:flex-row lg:items-start">
+    <div class="w-full shrink-0 overflow-hidden rounded-3xl bg-mint/20 shadow-soft lg:mx-0 lg:w-[42%]">
+      <Image
+        src={businessTranslatorIcons}
+        alt="Три иконки: анализ процессов, автоматизация заявок и CRM, структурирование базы знаний"
+        class="w-full object-contain"
+        widths={[300, 600, 900]}
+        sizes="(min-width: 1024px) 42vw, 100vw"
+        quality={90}
+      />
+    </div>
+
+    <div class="space-y-6">
+      {
+        pairs.map((pair) => (
+          <div class="space-y-2">
+            <p class="text-text/70">
+              <strong class="font-bold text-text">Бизнес говорит:</strong> {pair.says}
+            </p>
+            <p class="text-text/70">
+              <strong class="font-bold text-text">Мы делаем:</strong> {pair.does}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

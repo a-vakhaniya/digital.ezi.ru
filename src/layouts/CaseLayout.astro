@@ -9,9 +9,10 @@ interface Props {
   description?: string;
   image?: ImageMetadata;
   accent?: "mint" | "terracotta" | "lavender" | "sand";
+  imageBg?: boolean;
 }
 
-const { title, description, image, accent = "mint" } = Astro.props;
+const { title, description, image, accent = "mint", imageBg = false } = Astro.props;
 
 const accentBg = {
   mint: "bg-mint/20",
@@ -23,14 +24,14 @@ const accentBg = {
 
 <Layout title={title} description={description}>
   <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-    <h1 class="text-4xl font-extrabold sm:text-5xl">{title}</h1>
+    <h1 class="text-3xl font-extrabold sm:text-4xl">{title}</h1>
 
     <slot name="intro">
       <p class="mt-4 max-w-3xl text-lg text-text/70">Заглушка вступления.</p>
     </slot>
 
-    <div class={`mt-8 aspect-video overflow-hidden rounded-3xl shadow-soft ${accentBg[accent]}`}>
-      {image && <Image src={image} alt={title} class="h-full w-full object-cover" quality={90} />}
+    <div class={`mt-8 inline-block max-w-full overflow-hidden rounded-3xl shadow-soft ${imageBg ? accentBg[accent] : ""}`}>
+      {image && <Image src={image} alt={title} class="max-h-[500px] w-auto max-w-full" quality={90} />}
     </div>
 
     <slot>

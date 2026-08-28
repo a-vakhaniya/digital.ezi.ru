@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
-import AboutApproach from "../components/AboutApproach.astro";
+import BusinessTranslator from "../components/BusinessTranslator.astro";
 import PortfolioCard from "../components/PortfolioCard.astro";
 import TechStack from "../components/TechStack.astro";
 import ForWhom from "../components/ForWhom.astro";
@@ -13,7 +13,8 @@ import rehabilitationImage from "../assets/images/case3-rehabilitation.png";
 
 <Layout title="Главная">
   <Hero />
-  <AboutApproach />
+  <ForWhom />
+  <BusinessTranslator />
 
   <section id="portfolio" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 lg:px-8">
     <h2 class="text-3xl font-bold">Портфолио</h2>
@@ -46,6 +47,5 @@ import rehabilitationImage from "../assets/images/case3-rehabilitation.png";
   </section>
 
   <TechStack />
-  <ForWhom />
   <LeadForm formSource="digital.ezi.ru — Главная страница" />
 </Layout>
