@@ -9,7 +9,7 @@ const arrow = "flex items-center justify-center gap-2 text-text/50";
 
 <div
   role="img"
-  aria-label="Схема: справочник и карта клиента связаны ссылками; на их основе решение принимает специалист. ИИ-помощник сбоку помогает вести записи в карте."
+  aria-label="Схема: справочник и карта клиента связаны ссылками; на их основе решение принимает специалист. ИИ-помощник сбоку помогает вести карту и подсказывает."
 >
   {/* Компьютер */}
   <div class="hidden grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-3 lg:grid" aria-hidden="true">
@@ -19,8 +19,8 @@ const arrow = "flex items-center justify-center gap-2 text-text/50";
     <div class={`${arrow} flex-col`}><span class="text-2xl leading-none">→</span><span class="max-w-[5.5rem] text-center text-xs">основа для решения</span></div>
     <div class={decision}><p class="font-bold">Решение специалиста</p><p class="mt-1 text-sm text-text/60">план и работа с клиентом</p></div>
 
-    <div class="col-start-3 flex flex-col items-center text-text/50"><span class="text-2xl leading-none">↑</span><span class="text-xs">оформляет записи</span></div>
-    <div class={`${helper} col-start-3`}><p class="font-semibold text-text/80">ИИ-помощник</p><p class="mt-1 text-sm text-text/60">раскладывает документы, ведёт протокол</p></div>
+    <div class="col-start-3 flex flex-col items-center text-text/50"><span class="text-2xl leading-none">↑</span><span class="text-xs">помогает вести карту</span></div>
+    <div class={`${helper} col-start-3`}><p class="font-semibold text-text/80">ИИ-помощник</p><p class="mt-1 text-sm text-text/60">оформляет записи, подсказывает</p></div>
   </div>
 
   {/* Телефон */}
@@ -30,7 +30,7 @@ const arrow = "flex items-center justify-center gap-2 text-text/50";
     <div class="grid grid-cols-[3fr_auto_2fr] items-center gap-2">
       <div class={box}><p class="font-bold">Карта и протоколы клиента</p><p class="mt-1 text-sm text-text/60">что именно ему</p></div>
       <div class="flex flex-col items-center text-text/50"><span class="text-xl leading-none">←</span><span class="text-[10px]">записи</span></div>
-      <div class={helper}><p class="text-sm font-semibold text-text/80">ИИ-помощник</p><p class="mt-1 text-xs text-text/60">оформление</p></div>
+      <div class={helper}><p class="text-sm font-semibold text-text/80">ИИ-помощник</p><p class="mt-1 text-xs text-text/60">второй взгляд</p></div>
     </div>
     <div class={arrow}><span class="text-2xl leading-none">↓</span><span class="text-xs">основа для решения</span></div>
     <div class={decision}><p class="font-bold">Решение специалиста</p><p class="mt-1 text-sm text-text/60">план и работа с клиентом</p></div>
