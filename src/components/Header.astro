@@ -1,13 +1,12 @@
 ---
+import { NAV, type NavItem } from "../config/site";
+
 const isHome = Astro.url.pathname === "/";
 
-const navItems = [
-  { label: "Кейсы", id: "portfolio" },
-  { label: "Для кого", id: "for-who" },
-  { label: "Контакты", id: "contact" },
-];
-
-const anchor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+// Якорь ведёт на блок главной страницы, href — на отдельную страницу.
+const link = (item: NavItem) =>
+  item.href ?? (isHome ? `#${item.anchor}` : `/#${item.anchor}`);
+const navItems = NAV.map((item) => ({ label: item.label, href: link(item) }));
 ---
 
 <header class="sticky top-0 z-50 border-b border-black/5 bg-bg/90 backdrop-blur-sm">
@@ -38,7 +37,7 @@ const anchor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
       {
         navItems.map((item) => (
           <a
-            href={anchor(item.id)}
+            href={item.href}
             class="text-sm font-medium text-text/80 transition-colors hover:text-text"
           >
             {item.label}
@@ -84,7 +83,7 @@ const anchor = (id: string) => (isHome ? `#${id}` : `/#${id}`);
     {
       navItems.map((item) => (
         <a
-          href={anchor(item.id)}
+          href={item.href}
           class="rounded-lg px-2 py-3 text-base font-medium text-text/80 hover:bg-black/5 hover:text-text"
         >
           {item.label}
