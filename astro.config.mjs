@@ -7,7 +7,12 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://digital.ezi.ru',
-  integrations: [sitemap()],
+  // Страницы-переадресации (снятые кейсы) в карту сайта не включаем.
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/cases/ezi-education/') && !page.includes('/cases/rehabilitation/'),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()]
   }

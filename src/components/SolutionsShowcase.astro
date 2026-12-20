@@ -3,6 +3,8 @@ import { Image } from "astro:assets";
 
 import bgAssistant from "../assets/images/home/bg-assistant.jpg";
 import phoneAnswer from "../assets/images/solutions/ai-assistant/phone-3-answer.jpg";
+import bgExpert from "../assets/images/solutions/expert-assistant/hero-desk.jpg";
+import ExpertPhone from "./solution/ExpertPhone.astro";
 ---
 
 <section id="solutions" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-10 sm:py-12 sm:px-6 lg:px-8">
@@ -12,12 +14,12 @@ import phoneAnswer from "../assets/images/solutions/ai-assistant/phone-3-answer.
     запускаем на команде.
   </p>
 
-  <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-[1.5fr_1fr]">
+  <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
     <a
       href="/solutions/ai-assistant/"
       class="block overflow-hidden rounded-3xl bg-white/60 shadow-soft transition-shadow duration-200 hover:shadow-glow-mint"
     >
-      <div class="relative aspect-[3/2] w-full bg-mint/35 md:aspect-[2/1]">
+      <div class="relative aspect-[3/2] w-full bg-mint/35">
         <Image src={bgAssistant} alt="" class="h-full w-full object-cover" quality={90} />
         <div class="absolute inset-0 flex items-center justify-center px-6 py-5">
           <Image
@@ -31,7 +33,7 @@ import phoneAnswer from "../assets/images/solutions/ai-assistant/phone-3-answer.
         </div>
       </div>
       <div class="p-6">
-        <p class="text-sm font-medium text-text/50">Показан на примере сервисной компании «СервисДом»</p>
+        <p class="text-sm font-medium text-text/50">Для компании · показан на примере сервисной компании «СервисДом»</p>
         <h3 class="mt-1 text-xl font-bold">ИИ-помощник по документам компании</h3>
         <p class="mt-2 text-sm text-text/70">
           Сотрудники спрашивают помощника, а не старших. Ответ по вашим регламентам со ссылкой на
@@ -46,8 +48,31 @@ import phoneAnswer from "../assets/images/solutions/ai-assistant/phone-3-answer.
     </a>
 
     <a
+      href="/solutions/expert-assistant/"
+      class="block overflow-hidden rounded-3xl bg-white/60 shadow-soft transition-shadow duration-200 hover:shadow-glow-mint"
+    >
+      <div class="relative aspect-[3/2] w-full bg-mint/20">
+        <Image src={bgExpert} alt="" class="h-full w-full object-cover" quality={90} />
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+          <div class="scale-[0.45] sm:scale-[0.55]">
+            <ExpertPhone />
+          </div>
+        </div>
+      </div>
+      <div class="p-6">
+        <p class="text-sm font-medium text-text/50">Для частного эксперта</p>
+        <h3 class="mt-1 text-xl font-bold">Помощник для частного эксперта</h3>
+        <p class="mt-2 text-sm text-text/70">
+          Для консультанта и любого специалиста, который ведёт клиентов: ваша база знаний, карточки
+          клиентов и ИИ для записей и подготовки к встречам. Решаете вы.
+        </p>
+        <span class="mt-4 inline-block text-sm font-semibold text-terracotta">Подробнее →</span>
+      </div>
+    </a>
+
+    <a
       href="#contact"
-      class="flex flex-col justify-center rounded-3xl border-2 border-dashed border-text/15 p-8 transition-shadow duration-200 hover:shadow-soft"
+      class="flex flex-col justify-center rounded-3xl border-2 border-dashed border-text/15 p-8 md:col-span-2 transition-shadow duration-200 hover:shadow-soft"
     >
       <h3 class="text-xl font-bold">Решение под ваши процессы</h3>
       <p class="mt-2 text-sm text-text/70">
