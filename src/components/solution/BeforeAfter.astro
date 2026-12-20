@@ -1,0 +1,58 @@
+---
+// «Было → стало»: сырое голосовое клиента и аккуратная запись в карточке. Пример выдуманный.
+import { accentBorder, accentSoftBg, type Accent } from "./accent";
+
+interface Props {
+  title: string;
+  lead?: string;
+  before: { label: string; text: string };
+  after: { label: string; rows: { label: string; text: string }[] };
+  note?: string;
+  accent: Accent;
+}
+
+const { title, lead, before, after, note, accent } = Astro.props;
+// Высота «полосок» голосового сообщения: чисто для оформления.
+const wave = [6, 12, 8, 16, 10, 18, 7, 14, 9, 17, 6, 12, 15, 8, 11, 5];
+---
+
+<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+  <h2 class="text-3xl font-bold">{title}</h2>
+  {lead && <p class="mt-4 max-w-3xl text-lg text-text/70">{lead}</p>}
+
+  <div class="mt-8 grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr]">
+    <div class="rounded-3xl bg-white/60 p-6 shadow-soft">
+      <p class="text-sm font-bold tracking-wide text-text/50 uppercase">Было · {before.label}</p>
+      <div class="mt-4 flex items-center gap-3 rounded-2xl bg-bg px-4 py-3" aria-hidden="true">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-text/80 text-sm text-bg">▶</span>
+        <div class="flex h-5 flex-1 items-center gap-[3px]">
+          {wave.map((h) => <span class="w-[3px] rounded-full bg-text/30" style={`height:${h}px`}></span>)}
+        </div>
+        <span class="text-xs text-text/50">3:04</span>
+      </div>
+      <p class="mt-4 text-text/70 italic">«{before.text}»</p>
+    </div>
+
+    <div class="flex items-center justify-center" aria-hidden="true">
+      <span class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-terracotta bg-bg text-2xl leading-none text-terracotta">
+        <span class="lg:hidden">↓</span>
+        <span class="hidden lg:inline">→</span>
+      </span>
+    </div>
+
+    <div class={`rounded-3xl border-l-4 p-6 shadow-soft ${accentBorder[accent]} ${accentSoftBg[accent]}`}>
+      <p class="text-sm font-bold tracking-wide text-text/50 uppercase">Стало · {after.label}</p>
+      <dl class="mt-4 space-y-3">
+        {
+          after.rows.map((r) => (
+            <div>
+              <dt class="text-sm font-bold text-text">{r.label}</dt>
+              <dd class="text-text/75">{r.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+  {note && <p class="mt-6 max-w-3xl text-text/70">{note}</p>}
+</section>

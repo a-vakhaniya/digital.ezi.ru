@@ -8,26 +8,40 @@ interface Props {
   title: string;
   steps: { title: string; text: string }[];
   callout?: string;
+  /** Без белых карточек: крупные номера и линия сверху (на телефоне — линия слева). */
+  flat?: boolean;
   images?: { src: ImageMetadata; alt: string; caption?: string }[];
   accent: Accent;
 }
 
-const { id, title, steps, callout, images, accent } = Astro.props;
+const { id, title, steps, callout, flat, images, accent } = Astro.props;
 ---
 
 <section id={id} class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 lg:px-8">
   <h2 class="text-3xl font-bold">{title}</h2>
-  <ol class:list={["mt-8 grid grid-cols-1 gap-6", steps.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"]}>
-    {
-      steps.map((step, i) => (
-        <li class="rounded-3xl bg-white/60 p-6 shadow-soft">
-          <span class={`text-3xl font-extrabold ${accentText[accent]}`}>{i + 1}</span>
-          <h3 class="mt-2 text-lg font-bold">{step.title}</h3>
-          <p class="mt-2 text-text/70">{step.text}</p>
-        </li>
-      ))
-    }
-  </ol>
+  {
+    flat ? (
+      <ol class:list={["mt-8 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2", steps.length === 5 ? "lg:grid-cols-5 lg:gap-x-6" : steps.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"]}>
+        {steps.map((step, i) => (
+          <li class="border-l-2 border-text/15 pl-4 sm:border-t-2 sm:border-l-0 sm:pt-4 sm:pl-0">
+            <span class="text-4xl font-extrabold text-text/25">{String(i + 1).padStart(2, "0")}</span>
+            <h3 class="mt-2 text-lg font-bold">{step.title}</h3>
+            <p class="mt-2 text-text/70">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <ol class:list={["mt-8 grid grid-cols-1 gap-6", steps.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"]}>
+        {steps.map((step, i) => (
+          <li class="rounded-3xl bg-white/60 p-6 shadow-soft">
+            <span class={`text-3xl font-extrabold ${accentText[accent]}`}>{i + 1}</span>
+            <h3 class="mt-2 text-lg font-bold">{step.title}</h3>
+            <p class="mt-2 text-text/70">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    )
+  }
   {
     callout && (
       <p class={`mt-8 max-w-3xl rounded-r-xl border-l-4 p-6 text-text/80 ${accentBorder[accent]} ${accentSoftBg[accent]}`}>

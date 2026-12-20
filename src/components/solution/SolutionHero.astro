@@ -2,6 +2,7 @@
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import CTAButton from "../CTAButton.astro";
+import ExpertPhone from "./ExpertPhone.astro";
 import { accentCoverBg, type Accent } from "./accent";
 
 interface Props {
@@ -13,6 +14,8 @@ interface Props {
   secondaryCta?: { label: string; href: string };
   ctaNote?: string;
   techLink?: { label: string; href: string };
+  chips?: string[];
+  mock?: boolean;
   cover?: ImageMetadata;
   coverFull?: ImageMetadata;
   coverPhone?: boolean;
@@ -20,14 +23,16 @@ interface Props {
   accent: Accent;
 }
 
-const { eyebrow, title, lead, note, primaryCta, secondaryCta, ctaNote, techLink, cover, coverFull, coverPhone: phoneFlag, coverAlt, accent } = Astro.props;
+const { eyebrow, title, lead, note, primaryCta, secondaryCta, ctaNote, techLink, chips, mock, cover, coverFull, coverPhone: phoneFlag, coverAlt, accent } = Astro.props;
 // Вертикальный снимок (с телефона) показываем в рамке телефона; можно и явно: hero.image.phone.
 const coverPhone = Boolean(phoneFlag || (cover && cover.height > cover.width));
+// Макет телефона кодом (mock) ставится в ту же колонку, что и снимок с телефона.
+const phoneLayout = Boolean(mock || coverPhone);
 ---
 
 <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-  <div class:list={["flex flex-col gap-10", cover && (coverPhone ? "lg:flex-row lg:items-center" : "lg:flex-row lg:items-stretch")]}>
-    <div class:list={["flex-1", coverPhone && "lg:basis-3/5"]}>
+  <div class:list={["flex flex-col gap-10", (cover || mock) && (phoneLayout ? "lg:flex-row lg:items-center" : "lg:flex-row lg:items-stretch")]}>
+    <div class:list={["flex-1", phoneLayout && "lg:basis-3/5"]}>
       <p class="text-sm font-semibold tracking-wide text-text/50 uppercase">{eyebrow}</p>
       <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">{title}</h1>
       <p class="mt-4 max-w-3xl text-lg text-text/70">{lead}</p>
@@ -42,6 +47,15 @@ const coverPhone = Boolean(phoneFlag || (cover && cover.height > cover.width));
           )
         }
       </div>
+      {
+        chips && chips.length > 0 && (
+          <ul class="mt-5 flex flex-wrap gap-x-2 gap-y-1.5">
+            {chips.map((chip) => (
+              <li class="rounded-full border border-text/15 bg-white/50 px-3 py-1 text-xs font-medium text-text/70 sm:text-sm">{chip}</li>
+            ))}
+          </ul>
+        )
+      }
       {ctaNote && <p class="mt-3 text-base text-text/50">{ctaNote}</p>}
       {
         techLink && (
@@ -74,6 +88,13 @@ const coverPhone = Boolean(phoneFlag || (cover && cover.height > cover.width));
               loading="eager"
             />
           </a>
+        </div>
+      )
+    }
+    {
+      mock && (
+        <div class="flex flex-1 items-center justify-center rounded-3xl bg-mint/15 py-8 lg:basis-2/5 lg:py-10">
+          <ExpertPhone />
         </div>
       )
     }

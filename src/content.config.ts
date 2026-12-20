@@ -5,6 +5,12 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 const step = z.object({ title: z.string(), text: z.string() });
+/** Карточка с необязательными значком, крупной ценой и выделением (для «Что вы получаете» и «Сколько стоит»). */
+const featureItem = step.extend({
+  icon: z.enum(["book", "card", "spark"]).optional(),
+  price: z.string().optional(),
+  featured: z.boolean().optional(),
+});
 
 const table = z.object({
   title: z.string(),
@@ -47,6 +53,10 @@ const solutions = defineCollection({
         ctaNote: z.string().optional(),
         /** Тихая ссылка под кнопками, например для IT-специалистов на блок «под капотом». */
         techLink: z.object({ label: z.string(), href: z.string() }).optional(),
+        /** Короткие плашки под подзаголовком. */
+        chips: z.array(z.string()).optional(),
+        /** Вместо снимка показать макет телефона кодом (карточка выдуманного клиента эксперта). */
+        mock: z.boolean().default(false),
         /** Картинка первого экрана, если нужна другая, чем обложка (cover идёт в карточки и превью ссылок). full — полный снимок для увеличения. */
         image: z
           .object({ src: image(), full: image().optional(), alt: z.string(), /** Снимок с телефона: показать в рамке телефона. */ phone: z.boolean().default(false) })
@@ -62,14 +72,41 @@ const solutions = defineCollection({
           conclusion: z.string().optional(),
         })
         .optional(),
+      /** «Что вы получаете»: карточки сразу после блока болей. */
+      gets: z.object({ title: z.string(), lead: z.string().optional(), items: z.array(featureItem), note: z.string().optional() }).optional(),
       how: z
         .object({
           id: z.string().default("how"),
           title: z.string(),
           steps: z.array(step),
+          /** Шаги без белых карточек: крупные номера и линия сверху. */
+          flat: z.boolean().default(false),
           callout: z.string().optional(),
           /** Скриншоты рядом с плашкой, например экраны телефона. */
           images: z.array(z.object({ src: image(), alt: z.string(), caption: z.string().optional() })).optional(),
+        })
+        .optional(),
+      /** Пример «было → стало»: голосовое/заметка и запись в карточке. */
+      beforeAfter: z
+        .object({
+          title: z.string(),
+          lead: z.string().optional(),
+          before: z.object({ label: z.string(), text: z.string() }),
+          after: z.object({ label: z.string(), rows: z.array(z.object({ label: z.string(), text: z.string() })) }),
+          note: z.string().optional(),
+        })
+        .optional(),
+      /** Тонкая полоса-доказательство со ссылкой, например на кейс. */
+      proof: z.object({ text: z.string(), label: z.string(), href: z.string() }).optional(),
+      /** Границы и данные: схема из узлов (первый — «у вас», последний — решение человека) и пояснения. */
+      boundaries: z
+        .object({
+          title: z.string(),
+          lead: z.string().optional(),
+          nodes: z.array(step),
+          /** Подпись пунктирной рамки вокруг средних узлов (всё, кроме первого и последнего). */
+          frameLabel: z.string().optional(),
+          points: z.array(z.string()),
         })
         .optional(),
       /** Польза для бизнеса: карточки с главными преимуществами. */
@@ -81,7 +118,7 @@ const solutions = defineCollection({
         .object({
           title: z.string(),
           lead: z.string().optional(),
-          items: z.array(step),
+          items: z.array(featureItem),
           note: z.string().optional(),
           /** Короткий список «что можно добавить к базе» под карточками. */
           extras: z.object({ title: z.string(), items: z.array(step) }).optional(),
@@ -91,7 +128,16 @@ const solutions = defineCollection({
       midCta: z.object({ text: z.string(), button: z.string().default("Обсудить пилот") }).optional(),
       /** Частые вопросы: раскрывающиеся ответы. */
       faq: z.object({ title: z.string(), items: z.array(z.object({ q: z.string(), a: z.string() })) }).optional(),
-      fits: z.object({ title: z.string(), lead: z.string().optional(), items: z.array(step), note: z.string().optional() }).optional(),
+      fits: z
+        .object({
+          title: z.string(),
+          lead: z.string().optional(),
+          items: z.array(step),
+          note: z.string().optional(),
+          /** Ссылка под карточками: «Это решение для одного специалиста… смотрите …». */
+          link: z.object({ text: z.string(), label: z.string(), href: z.string() }).optional(),
+        })
+        .optional(),
       examples: z
         .object({
           title: z.string(),
@@ -116,7 +162,7 @@ const solutions = defineCollection({
         })
         .optional(),
       tables: z.array(table).default([]),
-      process: z.object({ title: z.string(), steps: z.array(step) }).optional(),
+      process: z.object({ title: z.string(), steps: z.array(step), note: z.string().optional(), flat: z.boolean().default(false) }).optional(),
       limits: z.object({ title: z.string(), points: z.array(z.string()) }).optional(),
       tech: z
         .object({ title: z.string(), points: z.array(z.object({ label: z.string(), text: z.string() })) })

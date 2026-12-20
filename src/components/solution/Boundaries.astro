@@ -1,0 +1,88 @@
+---
+// «Границы и данные»: схема из узлов и пояснения. Первый узел — «у вас», последний — решение человека.
+// Средние узлы обведены пунктирной рамкой (frameLabel): это то, что происходит в ИИ-кабинете, вне ваших файлов.
+import type { Accent } from "./accent";
+
+interface Props {
+  title: string;
+  lead?: string;
+  nodes: { title: string; text: string }[];
+  frameLabel?: string;
+  points: string[];
+  accent: Accent;
+}
+
+const { title, lead, nodes, frameLabel, points } = Astro.props;
+const first = nodes[0];
+const lastNode = nodes[nodes.length - 1];
+const middle = nodes.slice(1, -1);
+
+const card = "flex-1 rounded-2xl p-3 text-center shadow-soft sm:p-4";
+const yours = "border-2 border-mint bg-mint/10";
+const decision = "border-2 border-terracotta bg-terracotta/10";
+const plain = "border border-text/10 bg-white/70";
+---
+
+<section id="data" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 lg:px-8">
+  <h2 class="text-3xl font-bold">{title}</h2>
+  {lead && <p class="mt-4 max-w-3xl text-lg text-text/70">{lead}</p>}
+
+  <div
+    role="img"
+    aria-label={`Схема: ${nodes.map((n) => n.title).join(" → ")}.`}
+    class="mt-8 flex flex-col items-stretch gap-1.5 lg:flex-row lg:items-stretch lg:gap-2"
+  >
+    <div class={`${card} ${yours} lg:flex-[1]`} aria-hidden="true">
+      <p class="font-bold">{first.title}</p>
+      <p class="mt-1 text-sm text-text/60">{first.text}</p>
+    </div>
+
+    <div class="flex items-center justify-center text-3xl leading-none font-light text-text/60" aria-hidden="true">
+      <span class="lg:hidden">↓</span>
+      <span class="hidden lg:inline">→</span>
+    </div>
+
+    <div class:list={["flex flex-col lg:flex-[3]", frameLabel && "rounded-3xl border-2 border-dashed border-text/30 bg-white/30 p-2 sm:p-3"]} aria-hidden="true">
+      {frameLabel && <p class="px-2 pb-2 text-center text-xs font-semibold tracking-wide text-text/50 uppercase">{frameLabel}</p>}
+      <div class="flex flex-1 flex-col items-stretch gap-1.5 lg:flex-row lg:gap-2">
+        {
+          middle.map((n, i) => (
+            <>
+              <div class={`${card} ${plain}`}>
+                <p class="font-bold">{n.title}</p>
+                <p class="mt-1 text-sm text-text/60">{n.text}</p>
+              </div>
+              {i < middle.length - 1 && (
+                <div class="flex items-center justify-center text-3xl leading-none font-light text-text/60">
+                  <span class="lg:hidden">↓</span>
+                  <span class="hidden lg:inline">→</span>
+                </div>
+              )}
+            </>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="flex items-center justify-center text-3xl leading-none font-light text-text/60" aria-hidden="true">
+      <span class="lg:hidden">↓</span>
+      <span class="hidden lg:inline">→</span>
+    </div>
+
+    <div class={`${card} ${decision} lg:flex-[1]`} aria-hidden="true">
+      <p class="font-bold">{lastNode.title}</p>
+      <p class="mt-1 text-sm text-text/60">{lastNode.text}</p>
+    </div>
+  </div>
+
+  <ul class="mt-8 space-y-4 rounded-3xl border border-text/10 p-6 text-text/80 sm:p-8">
+    {
+      points.map((p) => (
+        <li class="flex gap-3">
+          <span class="mt-1 text-text/40">—</span>
+          <span>{p}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

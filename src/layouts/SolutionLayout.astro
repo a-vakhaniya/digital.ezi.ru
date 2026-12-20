@@ -12,6 +12,9 @@ import DataTable from "../components/solution/DataTable.astro";
 import LimitsTech from "../components/solution/LimitsTech.astro";
 import FeatureCards from "../components/solution/FeatureCards.astro";
 import Faq from "../components/solution/Faq.astro";
+import BeforeAfter from "../components/solution/BeforeAfter.astro";
+import ProofStrip from "../components/solution/ProofStrip.astro";
+import Boundaries from "../components/solution/Boundaries.astro";
 import CTAButton from "../components/CTAButton.astro";
 import { SITE } from "../config/site";
 
@@ -69,7 +72,11 @@ const service = {
   />
 
   {d.pains && <PainPairs {...d.pains} accent={d.accent} />}
+  {d.gets && <FeatureCards {...d.gets} accent={d.accent} />}
   {d.how && <StepList {...d.how} accent={d.accent} />}
+  {d.beforeAfter && <BeforeAfter {...d.beforeAfter} accent={d.accent} />}
+  {d.proof && <ProofStrip {...d.proof} />}
+  {d.boundaries && <Boundaries {...d.boundaries} accent={d.accent} />}
   {d.benefits && <StepList title={d.benefits.title} steps={d.benefits.items} accent={d.accent} />}
   {d.examples && <Examples {...d.examples} accent={d.accent} />}
   {
@@ -94,7 +101,7 @@ const service = {
     )
   }
 
-  {d.process && <StepList title={d.process.title} steps={d.process.steps} accent={d.accent} />}
+  {d.process && <StepList title={d.process.title} steps={d.process.steps} callout={d.process.note} flat={d.process.flat} accent={d.accent} />}
   {d.pricing && <FeatureCards {...d.pricing} accent={d.accent} />}
   {d.faq && <Faq {...d.faq} />}
   {d.fits && <FeatureCards {...d.fits} accent={d.accent} />}

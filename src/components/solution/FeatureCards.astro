@@ -5,13 +5,20 @@ import type { Accent } from "./accent";
 interface Props {
   title: string;
   lead?: string;
-  items: { title: string; text: string }[];
+  items: { title: string; text: string; icon?: "book" | "card" | "spark"; price?: string; featured?: boolean }[];
   note?: string;
   extras?: { title: string; items: { title: string; text: string }[] };
+  link?: { text: string; label: string; href: string };
   accent: Accent;
 }
 
-const { title, lead, items, note, extras, accent } = Astro.props;
+const { title, lead, items, note, extras, link, accent } = Astro.props;
+// Тонкие линейные значки (24×24), цвет берётся от text-mint.
+const icons = {
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/>',
+  card: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.8-2.2 3-2.2s2.5.7 3 2.2"/><path d="M15 10h3M15 13.5h3"/>',
+  spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M18.5 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z"/>',
+};
 ---
 
 <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
@@ -20,14 +27,40 @@ const { title, lead, items, note, extras, accent } = Astro.props;
   <div class:list={["mt-8 grid grid-cols-1 gap-6", items.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"]}>
     {
       items.map((item) => (
-        <div class="rounded-3xl bg-white/60 p-6 shadow-soft">
+        <div class:list={["rounded-3xl p-6 shadow-soft", item.featured ? "border-[1.5px] border-terracotta bg-terracotta/5" : "bg-white/60"]}>
+          {
+            item.icon && (
+              <svg
+                viewBox="0 0 24 24"
+                class="mb-3 h-6 w-6 text-mint"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={icons[item.icon]}
+              />
+            )
+          }
           <h3 class="text-lg font-bold">{item.title}</h3>
+          {item.price && <p class="mt-1 text-2xl font-extrabold">{item.price}</p>}
           <p class="mt-2 text-text/70">{item.text}</p>
         </div>
       ))
     }
   </div>
   {note && <p class="mt-6 max-w-3xl text-text/70">{note}</p>}
+  {
+    link && (
+      <p class="mt-4 max-w-3xl text-text/70">
+        {link.text}{" "}
+        <a href={link.href} class="font-semibold text-text underline decoration-text/30 underline-offset-4 hover:decoration-text">
+          {link.label} →
+        </a>
+      </p>
+    )
+  }
   {
     extras && (
       <div class="mt-8">

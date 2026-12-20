@@ -1,0 +1,51 @@
+---
+// Макет экрана телефона: карточка выдуманного клиента консультанта.
+// Текст на экране придуман для примера; методик и данных реальных клиентов здесь нет.
+const bar = "h-2 rounded-full bg-text/15";
+---
+
+<figure class="w-60 sm:w-64">
+  <div
+    role="img"
+    aria-label="Макет экрана телефона: карточка выдуманного клиента консультанта с разделами «История», «Договорённости и сроки», «План встречи» и «Материалы»."
+    class="overflow-hidden rounded-[2rem] border-[6px] border-text/80 bg-bg shadow-soft"
+  >
+    <div class="bg-text/80 py-1 text-center text-[10px] text-bg/70" aria-hidden="true">Карточка клиента</div>
+    <div class="space-y-2.5 p-3.5" aria-hidden="true">
+      <div>
+        <p class="text-sm font-bold">Клиент А.</p>
+        <p class="text-xs text-text/50">Выдуманный пример</p>
+      </div>
+
+      <div class="rounded-xl bg-white/80 p-2.5 shadow-soft">
+        <p class="text-[11px] font-bold tracking-wide text-text/60 uppercase">История</p>
+        <div class="mt-1.5 space-y-1.5">
+          <div class={`${bar} w-full`}></div>
+          <div class={`${bar} w-4/5`}></div>
+        </div>
+      </div>
+
+      <div class="rounded-xl border-l-4 border-terracotta bg-terracotta/10 p-2.5">
+        <p class="text-[11px] font-bold tracking-wide text-terracotta uppercase">Договорённости и сроки</p>
+        <ul class="mt-1.5 space-y-1 text-xs text-text/75">
+          <li>Справка для банка — до 15-го</li>
+          <li>Риск: бухгалтер уходит в январе</li>
+        </ul>
+      </div>
+
+      <div class="rounded-xl bg-white/80 p-2.5 shadow-soft">
+        <p class="text-[11px] font-bold tracking-wide text-text/60 uppercase">План встречи</p>
+        <ul class="mt-1.5 space-y-1.5 text-xs text-text/75">
+          <li class="flex items-center gap-2"><span class="h-3 w-3 shrink-0 rounded border border-mint bg-mint/30"></span>Итоги по справке</li>
+          <li class="flex items-center gap-2"><span class="h-3 w-3 shrink-0 rounded border border-mint bg-mint/30"></span>Второй магазин: за и против</li>
+          <li class="flex items-center gap-2"><span class="h-3 w-3 shrink-0 rounded border border-text/20"></span>Варианты передачи учёта</li>
+        </ul>
+      </div>
+
+      <div class="flex items-center justify-between rounded-xl bg-mint/20 px-3 py-2">
+        <span class="text-xs font-bold text-text/70">Материалы</span>
+        <span class="text-sm text-text/60">→</span>
+      </div>
+    </div>
+  </div>
+</figure>
