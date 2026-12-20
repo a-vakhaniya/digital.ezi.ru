@@ -26,7 +26,7 @@ const { limits, tech } = Astro.props;
 
   {
     tech && (
-      <details class="group mt-6 rounded-3xl bg-white/60 shadow-soft">
+      <details id="tech" class="group mt-6 scroll-mt-20 rounded-3xl bg-white/60 shadow-soft">
         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-6 font-bold sm:px-8">
           <span>{tech.title}</span>
           <span class="text-xl text-text/50 transition-transform group-open:rotate-45" aria-hidden="true">+</span>

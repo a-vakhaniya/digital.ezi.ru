@@ -1,0 +1,45 @@
+---
+// Карточки без номеров: заголовок, вводная строка, 2–4 карточки и примечание.
+import type { Accent } from "./accent";
+
+interface Props {
+  title: string;
+  lead?: string;
+  items: { title: string; text: string }[];
+  note?: string;
+  extras?: { title: string; items: { title: string; text: string }[] };
+  accent: Accent;
+}
+
+const { title, lead, items, note, extras, accent } = Astro.props;
+---
+
+<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+  <h2 class="text-3xl font-bold">{title}</h2>
+  {lead && <p class="mt-4 max-w-3xl text-lg text-text/70">{lead}</p>}
+  <div class:list={["mt-8 grid grid-cols-1 gap-6", items.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"]}>
+    {
+      items.map((item) => (
+        <div class="rounded-3xl bg-white/60 p-6 shadow-soft">
+          <h3 class="text-lg font-bold">{item.title}</h3>
+          <p class="mt-2 text-text/70">{item.text}</p>
+        </div>
+      ))
+    }
+  </div>
+  {note && <p class="mt-6 max-w-3xl text-text/70">{note}</p>}
+  {
+    extras && (
+      <div class="mt-8">
+        <h3 class="text-lg font-bold">{extras.title}</h3>
+        <ul class="mt-4 grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
+          {extras.items.map((x) => (
+            <li class="text-text/70">
+              <span class="font-semibold text-text">{x.title}</span> — {x.text}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</section>

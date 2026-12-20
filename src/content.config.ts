@@ -45,6 +45,12 @@ const solutions = defineCollection({
         primaryCta: z.string().default("Обсудить пилот"),
         secondaryCta: z.object({ label: z.string(), href: z.string() }).optional(),
         ctaNote: z.string().optional(),
+        /** Тихая ссылка под кнопками, например для IT-специалистов на блок «под капотом». */
+        techLink: z.object({ label: z.string(), href: z.string() }).optional(),
+        /** Картинка первого экрана, если нужна другая, чем обложка (cover идёт в карточки и превью ссылок). full — полный снимок для увеличения. */
+        image: z
+          .object({ src: image(), full: image().optional(), alt: z.string(), /** Снимок с телефона: показать в рамке телефона. */ phone: z.boolean().default(false) })
+          .optional(),
       }),
       pains: z
         .object({
@@ -52,6 +58,8 @@ const solutions = defineCollection({
           saysLabel: z.string().default("Руководитель говорит"),
           doesLabel: z.string().default("Мы делаем"),
           pairs: z.array(z.object({ says: z.string(), does: z.string() })),
+          /** Итог блока: наше предложение одной фразой (УТП). */
+          conclusion: z.string().optional(),
         })
         .optional(),
       how: z
@@ -60,12 +68,30 @@ const solutions = defineCollection({
           title: z.string(),
           steps: z.array(step),
           callout: z.string().optional(),
-          image: image().optional(),
-          imageAlt: z.string().optional(),
+          /** Скриншоты рядом с плашкой, например экраны телефона. */
+          images: z.array(z.object({ src: image(), alt: z.string(), caption: z.string().optional() })).optional(),
         })
         .optional(),
       /** Польза для бизнеса: карточки с главными преимуществами. */
       benefits: z.object({ title: z.string(), lead: z.string().optional(), items: z.array(step) }).optional(),
+      /** Карточки без номеров: «Не только документы», «Под ваш бизнес» и т. п. */
+      models: z.object({ title: z.string(), lead: z.string().optional(), items: z.array(step), note: z.string().optional() }).optional(),
+      /** Блок «Сколько стоит»: карточки с ориентирами цены и примечание. */
+      pricing: z
+        .object({
+          title: z.string(),
+          lead: z.string().optional(),
+          items: z.array(step),
+          note: z.string().optional(),
+          /** Короткий список «что можно добавить к базе» под карточками. */
+          extras: z.object({ title: z.string(), items: z.array(step) }).optional(),
+        })
+        .optional(),
+      /** Промежуточный призыв после диалогов: строка и кнопка к форме. */
+      midCta: z.object({ text: z.string(), button: z.string().default("Обсудить пилот") }).optional(),
+      /** Частые вопросы: раскрывающиеся ответы. */
+      faq: z.object({ title: z.string(), items: z.array(z.object({ q: z.string(), a: z.string() })) }).optional(),
+      fits: z.object({ title: z.string(), lead: z.string().optional(), items: z.array(step), note: z.string().optional() }).optional(),
       examples: z
         .object({
           title: z.string(),
@@ -78,8 +104,10 @@ const solutions = defineCollection({
               answers: z.array(z.object({ who: z.string(), text: z.string() })).optional(),
               sources: z.string().optional(),
               value: z.string(),
-              /** Скриншоты к диалогу: по клику открываются в полном размере. */
-              images: z.array(z.object({ src: image(), alt: z.string() })).optional(),
+              /** Скриншоты к диалогу: по клику открываются в полном размере (full — если превью обрезано). При 2+ картинках — ряд под текстом. */
+              images: z
+                .array(z.object({ src: image(), full: image().optional(), alt: z.string(), caption: z.string().optional() }))
+                .optional(),
             }),
           ),
           insight: z
@@ -97,6 +125,8 @@ const solutions = defineCollection({
         title: z.string(),
         text: z.string(),
         formTitle: z.string().default("Обсудить пилот"),
+        /** Кто делает: пара строк от автора рядом с формой. */
+        author: z.string().optional(),
       }),
     }),
 });

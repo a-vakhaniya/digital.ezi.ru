@@ -20,7 +20,8 @@ const hl = (i: number) => (i === highlightColumn ? `${accentSoftBg[accent]} !tex
   <h2 class="text-3xl font-bold">{title}</h2>
   {lead && <p class="mt-4 max-w-3xl text-lg text-text/70">{lead}</p>}
 
-  <div class="mt-8 overflow-x-auto rounded-3xl bg-white/60 shadow-soft">
+  <p class="mt-6 text-sm text-text/50 md:hidden">Таблица шире экрана: листайте её вправо →</p>
+  <div class="scroll-x mt-3 rounded-3xl bg-white/60 pb-1 shadow-soft md:mt-8">
     <table class="w-full min-w-[640px] border-collapse text-left text-sm">
       <thead>
         <tr class="border-b border-text/10">

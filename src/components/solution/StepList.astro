@@ -8,12 +8,11 @@ interface Props {
   title: string;
   steps: { title: string; text: string }[];
   callout?: string;
-  image?: ImageMetadata;
-  imageAlt?: string;
+  images?: { src: ImageMetadata; alt: string; caption?: string }[];
   accent: Accent;
 }
 
-const { id, title, steps, callout, image, imageAlt, accent } = Astro.props;
+const { id, title, steps, callout, images, accent } = Astro.props;
 ---
 
 <section id={id} class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 lg:px-8">
@@ -30,18 +29,24 @@ const { id, title, steps, callout, image, imageAlt, accent } = Astro.props;
     }
   </ol>
   {
-    (callout || image) && (
-      <div class="mt-8 flex flex-col gap-8 md:flex-row md:items-center">
-        {callout && (
-          <p class={`flex-1 rounded-r-xl border-l-4 p-6 text-text/80 ${accentBorder[accent]} ${accentSoftBg[accent]}`}>
-            {callout}
-          </p>
-        )}
-        {image && (
-          <div class="mx-auto w-56 shrink-0 overflow-hidden rounded-3xl shadow-soft">
-            <Image src={image} alt={imageAlt ?? title} class="w-full" widths={[280, 560]} sizes="224px" quality={90} />
-          </div>
-        )}
+    callout && (
+      <p class={`mt-8 max-w-3xl rounded-r-xl border-l-4 p-6 text-text/80 ${accentBorder[accent]} ${accentSoftBg[accent]}`}>
+        {callout}
+      </p>
+    )
+  }
+  {
+    images && images.length > 0 && (
+      <p class="mt-8 text-sm text-text/50 sm:hidden">Листайте экраны вправо →</p>
+      <div class="scroll-x mt-3 flex gap-4 pb-3 sm:mt-8 sm:justify-center sm:gap-8">
+        {images.map((img) => (
+          <figure class="w-44 shrink-0 sm:w-52">
+            <a href={img.src.src} target="_blank" rel="noopener" data-lightbox class="block overflow-hidden rounded-3xl border-4 border-text/80 shadow-soft" title="Открыть в полном размере">
+              <Image src={img.src} alt={img.alt} class="w-full" widths={[220, 440]} sizes="208px" quality={85} />
+            </a>
+            {img.caption && <figcaption class="mt-2 text-center text-sm text-text/60">{img.caption}</figcaption>}
+          </figure>
+        ))}
       </div>
     )
   }

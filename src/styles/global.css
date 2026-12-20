@@ -26,3 +26,17 @@ body {
   color: var(--color-text);
   font-family: var(--font-sans);
 }
+
+/* Горизонтальная прокрутка (таблицы, ряд экранов телефона): видимая полоска снизу, чтобы было понятно, что можно листать вправо. */
+@utility scroll-x {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-text) 35%, transparent) transparent;
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--color-text) 35%, transparent);
+  }
+}

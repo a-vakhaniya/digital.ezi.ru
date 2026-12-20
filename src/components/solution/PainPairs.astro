@@ -1,17 +1,21 @@
 ---
+import type { Accent } from "./accent";
+
 interface Props {
   title: string;
   saysLabel: string;
   doesLabel: string;
   pairs: { says: string; does: string }[];
+  conclusion?: string;
+  accent: Accent;
 }
 
-const { title, saysLabel, doesLabel, pairs } = Astro.props;
+const { title, saysLabel, doesLabel, pairs, conclusion, accent } = Astro.props;
 ---
 
 <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
   <h2 class="text-3xl font-bold">{title}</h2>
-  <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+  <div class:list={["mt-8 grid grid-cols-1 gap-6", pairs.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"]}>
     {
       pairs.map((pair) => (
         <div class="rounded-3xl bg-white/60 p-6 shadow-soft">
@@ -27,4 +31,11 @@ const { title, saysLabel, doesLabel, pairs } = Astro.props;
       ))
     }
   </div>
+  {
+    conclusion && (
+      <p class="mt-8 max-w-4xl text-xl font-semibold text-text">
+        {conclusion}
+      </p>
+    )
+  }
 </section>

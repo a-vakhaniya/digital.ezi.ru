@@ -12,17 +12,22 @@ interface Props {
   primaryCta: string;
   secondaryCta?: { label: string; href: string };
   ctaNote?: string;
+  techLink?: { label: string; href: string };
   cover?: ImageMetadata;
+  coverFull?: ImageMetadata;
+  coverPhone?: boolean;
   coverAlt?: string;
   accent: Accent;
 }
 
-const { eyebrow, title, lead, note, primaryCta, secondaryCta, ctaNote, cover, coverAlt, accent } = Astro.props;
+const { eyebrow, title, lead, note, primaryCta, secondaryCta, ctaNote, techLink, cover, coverFull, coverPhone: phoneFlag, coverAlt, accent } = Astro.props;
+// Вертикальный снимок (с телефона) показываем в рамке телефона; можно и явно: hero.image.phone.
+const coverPhone = Boolean(phoneFlag || (cover && cover.height > cover.width));
 ---
 
 <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-  <div class:list={["flex flex-col gap-10", cover && "lg:flex-row lg:items-center"]}>
-    <div class="flex-1">
+  <div class:list={["flex flex-col gap-10", cover && (coverPhone ? "lg:flex-row lg:items-center" : "lg:flex-row lg:items-stretch")]}>
+    <div class:list={["flex-1", coverPhone && "lg:basis-3/5"]}>
       <p class="text-sm font-semibold tracking-wide text-text/50 uppercase">{eyebrow}</p>
       <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">{title}</h1>
       <p class="mt-4 max-w-3xl text-lg text-text/70">{lead}</p>
@@ -38,20 +43,60 @@ const { eyebrow, title, lead, note, primaryCta, secondaryCta, ctaNote, cover, co
         }
       </div>
       {ctaNote && <p class="mt-3 text-base text-text/50">{ctaNote}</p>}
+      {
+        techLink && (
+          <p class="mt-2 text-sm">
+            <a href={techLink.href} class="text-text/50 underline decoration-text/20 underline-offset-4 hover:text-text">
+              {techLink.label}
+            </a>
+          </p>
+        )
+      }
     </div>
     {
-      cover && (
-        <div class={`flex-1 overflow-hidden rounded-3xl shadow-soft ${accentCoverBg[accent]}`}>
+      cover && coverPhone && (
+        <div class="flex flex-1 items-center justify-center lg:basis-2/5">
+          <a
+            href={(coverFull ?? cover).src}
+            target="_blank"
+            rel="noopener"
+            data-lightbox
+            title="Открыть скриншот в полном размере"
+            class="block w-60 overflow-hidden rounded-[2rem] border-[6px] border-text/80 shadow-soft sm:w-64 lg:w-auto"
+          >
+            <Image
+              src={cover}
+              alt={coverAlt ?? title}
+              class="block w-full lg:h-[456px] lg:w-auto"
+              widths={[300, 600]}
+              sizes="(min-width: 1024px) 260px, 256px"
+              quality={90}
+              loading="eager"
+            />
+          </a>
+        </div>
+      )
+    }
+    {
+      cover && !coverPhone && (
+        <a
+          href={(coverFull ?? cover).src}
+          target="_blank"
+          rel="noopener"
+          data-lightbox
+          title="Открыть скриншот в полном размере"
+          class={`flex flex-1 items-center justify-center overflow-hidden rounded-3xl shadow-soft ${coverFull ? "bg-white" : accentCoverBg[accent]}`}
+        >
           <Image
             src={cover}
             alt={coverAlt ?? title}
-            class="h-full w-full object-cover"
+            class="h-full max-h-[640px] w-full object-contain"
             widths={[400, 800, 1200]}
             sizes="(min-width: 1024px) 50vw, 100vw"
             quality={90}
             loading="eager"
           />
-        </div>
+        </a>
       )
     }
   </div>

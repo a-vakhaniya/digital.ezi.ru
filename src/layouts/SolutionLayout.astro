@@ -10,6 +10,9 @@ import StepList from "../components/solution/StepList.astro";
 import Examples from "../components/solution/Examples.astro";
 import DataTable from "../components/solution/DataTable.astro";
 import LimitsTech from "../components/solution/LimitsTech.astro";
+import FeatureCards from "../components/solution/FeatureCards.astro";
+import Faq from "../components/solution/Faq.astro";
+import CTAButton from "../components/CTAButton.astro";
 import { SITE } from "../config/site";
 
 interface Props {
@@ -56,13 +59,32 @@ const service = {
     {d.draft && <span class="ml-3 rounded-full bg-sand/30 px-2 py-0.5 text-xs font-semibold text-text">черновик</span>}
   </nav>
 
-  <SolutionHero {...d.hero} cover={d.cover} coverAlt={d.coverAlt} accent={d.accent} />
+  <SolutionHero
+    {...d.hero}
+    cover={d.hero.image?.src ?? d.cover}
+    coverFull={d.hero.image?.full}
+    coverPhone={d.hero.image?.phone}
+    coverAlt={d.hero.image?.alt ?? d.coverAlt}
+    accent={d.accent}
+  />
 
-  {d.pains && <PainPairs {...d.pains} />}
+  {d.pains && <PainPairs {...d.pains} accent={d.accent} />}
   {d.how && <StepList {...d.how} accent={d.accent} />}
   {d.benefits && <StepList title={d.benefits.title} steps={d.benefits.items} accent={d.accent} />}
   {d.examples && <Examples {...d.examples} accent={d.accent} />}
+  {
+    d.midCta && (
+      <section class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-start gap-4 rounded-3xl bg-white/60 p-6 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p class="text-lg font-semibold">{d.midCta.text}</p>
+          <CTAButton href="#contact">{d.midCta.button}</CTAButton>
+        </div>
+      </section>
+    )
+  }
+  {/* Порядок: таблицы (роли, сравнение) → «Мировые модели» → внедрение → цена → вопросы → «Подойдёт не только…». */}
   {d.tables.map((t) => <DataTable {...t} accent={d.accent} />)}
+  {d.models && <FeatureCards {...d.models} accent={d.accent} />}
 
   {
     hasBody && (
@@ -73,13 +95,55 @@ const service = {
   }
 
   {d.process && <StepList title={d.process.title} steps={d.process.steps} accent={d.accent} />}
+  {d.pricing && <FeatureCards {...d.pricing} accent={d.accent} />}
+  {d.faq && <Faq {...d.faq} />}
+  {d.fits && <FeatureCards {...d.fits} accent={d.accent} />}
   {(d.limits || d.tech) && <LimitsTech limits={d.limits} tech={d.tech} />}
 
   <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
     <h2 class="text-3xl font-bold">{d.cta.title}</h2>
     <p class="mt-4 max-w-3xl text-lg text-text/70">{d.cta.text}</p>
+    {d.cta.author && <p class="mt-4 max-w-3xl rounded-3xl bg-white/60 p-6 text-text/80 shadow-soft sm:px-8">{d.cta.author}</p>}
     <div class="mt-8">
       <LeadForm wrapped={false} formSource={`digital.ezi.ru — Решение: ${d.title}`} title={d.cta.formTitle} />
     </div>
   </section>
+
+  <!-- Просмотр скриншота поверх страницы: крестик, клик по фону или Esc закрывают. Без JS ссылка просто откроет картинку. -->
+  <dialog
+    id="lightbox"
+    class="m-auto max-h-[95vh] max-w-[95vw] overflow-visible bg-transparent p-0 backdrop:bg-text/80"
+    aria-label="Скриншот в полном размере"
+  >
+    <button
+      type="button"
+      data-close
+      class="absolute -top-3 -right-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-2xl leading-none text-text shadow-soft hover:bg-bg"
+      aria-label="Закрыть"
+    >
+      ×
+    </button>
+    <img src="" alt="" class="block max-h-[90vh] max-w-[92vw] rounded-2xl bg-white object-contain" />
+  </dialog>
+
+  <script>
+    const dialog = document.getElementById("lightbox") as HTMLDialogElement | null;
+    if (dialog) {
+      const img = dialog.querySelector("img") as HTMLImageElement;
+      document.addEventListener("click", (e) => {
+        const link = (e.target as HTMLElement).closest("a[data-lightbox]") as HTMLAnchorElement | null;
+        if (!link) return;
+        e.preventDefault();
+        const thumb = link.querySelector("img");
+        img.src = link.href;
+        img.alt = thumb?.alt ?? "";
+        dialog.showModal();
+      });
+      dialog.addEventListener("click", (e) => {
+        const t = e.target as HTMLElement;
+        if (t === dialog || t.closest("[data-close]")) dialog.close();
+      });
+      dialog.addEventListener("close", () => (img.src = ""));
+    }
+  </script>
 </Layout>
