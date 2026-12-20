@@ -1,0 +1,58 @@
+---
+// Макет экрана телефона: карточка выдуманного клиента. Видны только названия разделов,
+// содержимое показано серыми полосками, поэтому методики и данных на экране нет.
+interface Props {
+  caption?: boolean;
+  class?: string;
+}
+const { caption = true, class: className = "mx-auto w-64 sm:w-72" } = Astro.props;
+const bar = "h-2 rounded-full bg-text/15";
+---
+
+<figure class={className}>
+  <div
+    role="img"
+    aria-label="Макет экрана телефона: карточка клиента с разделами «История», «Красные флаги», «План встречи» и «Справочник». Содержимое скрыто."
+    class="overflow-hidden rounded-[2rem] border-[6px] border-text/80 bg-bg shadow-soft"
+  >
+    <div class="bg-text/80 py-1 text-center text-[10px] text-bg/70" aria-hidden="true">Карточка клиента</div>
+    <div class="space-y-3 p-4" aria-hidden="true">
+      <div>
+        <p class="text-sm font-bold">Клиент Н.</p>
+        <p class="text-xs text-text/50">Выдуманный пример</p>
+      </div>
+
+      <div class="rounded-xl bg-white/80 p-3 shadow-soft">
+        <p class="text-xs font-bold tracking-wide text-text/60 uppercase">История</p>
+        <div class="mt-2 space-y-1.5">
+          <div class={`${bar} w-full`}></div>
+          <div class={`${bar} w-4/5`}></div>
+          <div class={`${bar} w-2/3`}></div>
+        </div>
+      </div>
+
+      <div class="rounded-xl border-l-4 border-terracotta bg-terracotta/10 p-3">
+        <p class="text-xs font-bold tracking-wide text-terracotta uppercase">Красные флаги</p>
+        <div class="mt-2 space-y-1.5">
+          <div class="h-2 w-5/6 rounded-full bg-terracotta/30"></div>
+          <div class="h-2 w-3/5 rounded-full bg-terracotta/30"></div>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-white/80 p-3 shadow-soft">
+        <p class="text-xs font-bold tracking-wide text-text/60 uppercase">План встречи</p>
+        <div class="mt-2 space-y-2">
+          <div class="flex items-center gap-2"><span class="h-3 w-3 shrink-0 rounded border border-mint bg-mint/30"></span><div class={`${bar} w-4/5`}></div></div>
+          <div class="flex items-center gap-2"><span class="h-3 w-3 shrink-0 rounded border border-mint bg-mint/30"></span><div class={`${bar} w-3/5`}></div></div>
+          <div class="flex items-center gap-2"><span class="h-3 w-3 shrink-0 rounded border border-text/20"></span><div class={`${bar} w-2/3`}></div></div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between rounded-xl bg-mint/20 px-3 py-2.5">
+        <span class="text-xs font-bold text-text/70">Справочник</span>
+        <span class="text-sm text-text/60">→</span>
+      </div>
+    </div>
+  </div>
+  {caption && <figcaption class="mt-3 text-center text-sm font-medium text-text/70">Макет на выдуманном клиенте: так выглядит карточка на выезде. Содержимое скрыто.</figcaption>}
+</figure>

@@ -1,85 +1,272 @@
 ---
-import CaseLayout from "../../layouts/CaseLayout.astro";
+import Layout from "../../layouts/Layout.astro";
 import LeadForm from "../../components/LeadForm.astro";
-import image from "../../assets/images/case1-massash.png";
+import CTAButton from "../../components/CTAButton.astro";
+import LimitsTech from "../../components/solution/LimitsTech.astro";
+import BrowserFrame from "../../components/case/BrowserFrame.astro";
+import ArchDiagram from "../../components/case/ArchDiagram.astro";
+import PhoneMock from "../../components/case/PhoneMock.astro";
+import screen from "../../assets/images/home/massash-screen.jpg";
+import cover from "../../assets/images/home/bg-massash.jpg";
+
+const title = "Кейс: цифровая система частной практики — сайт и рабочая система специалиста";
+const description =
+  "Сайт massash.com и рабочая система специалиста: база знаний, карты клиентов, красные флаги и ИИ для записей. Такой же подход соберём для юриста или тренера.";
+
+const chips = ["сайт без конструктора", "база знаний: 200+ заметок", "ИИ для документов и надиктовки", "всё под рукой с телефона"];
+
+const tasks = [
+  { title: "Клиенты", text: "Чтобы находили, понимали, с чем можно обратиться, и обращения не терялись." },
+  {
+    title: "Подготовка",
+    text: "У каждого клиента свои документы, ограничения и история. Держать всё это в голове невозможно, а искать по бумагам перед каждой встречей — долго.",
+  },
+  { title: "Безопасность", text: "Вовремя заметить, что делать нельзя и когда нужен другой специалист — в нашем случае врач." },
+];
+
+const outside = [
+  { title: "Сайт с нуля, без конструктора", text: "Дизайн, логотип и фирменный стиль, SEO, быстрая загрузка с телефона." },
+  { title: "Запись в пару касаний", text: "Звонок, WhatsApp или Telegram прямо с сайта. Клиенты приходят и с Авито, и с Яндекс.Услуг." },
+  { title: "50+ страниц из одного шаблона", text: "Страницы услуг собираются генератором, поэтому структура и оформление везде одинаковые." },
+  {
+    title: "Юридическая упаковка",
+    text: "Оферта, политика конфиденциальности, согласие на обработку персональных данных, честные формулировки о формате работы.",
+  },
+];
+
+const parts = [
+  { label: "как делать", title: "Справочник", text: "Собран специалистом по своему обучению и проверяемым источникам, пополняется с практикой." },
+  { label: "что именно ему", title: "Файлы клиента", text: "Карта с историей, ограничениями и стоп-сигналами, протоколы встреч и рабочие заметки по динамике." },
+  { label: "что мне можно", title: "Рамки", text: "Квалификация и границы работы записаны. Всё, что за ними, — к врачу." },
+  {
+    label: "оформление",
+    title: "ИИ-помощник",
+    text: "Берёт на себя записи: раскладывает документы по разделам, ведёт протокол по надиктовке, собирает сводку прошлой встречи и помогает подготовить план. План составляет и корректирует специалист.",
+  },
+];
+
+const steps = [
+  { title: "До первой встречи", text: "Специалист изучает документы клиента, а система помогает разложить в карте историю, ограничения и красные флаги." },
+  {
+    title: "Перед выездом",
+    text: "План встречи открыт на телефоне. Пункты связаны со справочником: если нужно сверить ограничение или деталь по источнику, заметка открывается в один клик.",
+  },
+  { title: "На встрече", text: "Очная работа с клиентом; изменения записываются." },
+  { title: "После встречи", text: "Специалист надиктовывает, что было; помощник переносит это в протокол." },
+  {
+    title: "Следующая встреча",
+    text: "Готовой программы на месяц вперёд нет. Почти на каждой встрече специалист проверяет, что изменилось, и по этому меняет план следующей. Как часто проверять и что менять, зависит от человека и от того, как идёт восстановление.",
+  },
+  {
+    title: "Между встречами",
+    text: "Если работа продолжается дистанционно, обратная связь клиента записывается в ту же карту — история не разрывается.",
+  },
+  { title: "Справочник растёт", text: "Нетипичный случай или свежий материал с обучения сразу добавляются в справочник." },
+  { title: "Контрольные точки", text: "Семья получает понятный отчёт о динамике." },
+];
+
+const limits = [
+  {
+    label: "Красные флаги в каждой карте",
+    text: "чего с этим клиентом делать нельзя и при каких признаках работу остановить и направить к врачу. Специалист сверяется с ними перед каждой встречей. Невролог, с которым сотрудничает специалист, отдельно отметил этот блок.",
+  },
+  {
+    label: "ИИ оформляет, но не решает",
+    text: "не ставит диагнозы и не выбирает, что делать. Специалист тоже не ставит диагнозы и не назначает лечение — система помогает вовремя увидеть, что вопрос к врачу.",
+  },
+  {
+    label: "Автоматизацию заявок (n8n) настроили и сознательно отключили",
+    text: "сведения о здоровье не должны проходить через лишние сервисы. Для клиентов студии без таких ограничений настраиваем.",
+  },
+  { label: "На этой странице нет данных реальных клиентов", text: "все примеры и экраны — на выдуманном клиенте." },
+];
+
+const tech = {
+  title: "Для IT-специалистов: что под капотом",
+  points: [
+    {
+      label: "Сайт",
+      text: "статические страницы на HTML, CSS и JavaScript, написаны с нуля; Python-генератор собирает 50+ страниц услуг из шаблонов и YAML-описаний (режим проверки сравнивает результат с сайтом); адаптивная вёрстка, SEO, карта сайта, Яндекс.Метрика, оферта и политика конфиденциальности.",
+    },
+    {
+      label: "База знаний",
+      text: "Markdown-заметки в Obsidian, перекрёстные ссылки между картами, протоколами и справочником, синхронизация через Яндекс.Диск — та же база на компьютере и телефоне.",
+    },
+    {
+      label: "ИИ-слой",
+      text: "навыки Claude для разбора документов, переноса надиктовки в единый формат протокола, сводки прошлой встречи и заготовки плана, пополнения справочника; результат всегда проверяет человек.",
+    },
+    {
+      label: "Решение по архитектуре",
+      text: "автоматизацию заявок через n8n собрали и отключили: риск передачи сведений о здоровье через сторонние сервисы перевесил удобство.",
+    },
+  ],
+};
+
+const forWhom = [
+  { who: "Юристу", what: "база практики, дела клиентов и риски" },
+  { who: "Консультанту", what: "методики, история проектов и черновики отчётов" },
+  { who: "Тренеру или врачу", what: "карты клиентов, ограничения и динамика" },
+];
 ---
 
-<CaseLayout
-  title="massash.com — полный цикл коммерческой веб-разработки"
-  description="Кейс massash.com: коммерческий сайт практики массажа и реабилитации, написанный вручную. Интеграции с Авито и Яндекс.Услугами, заявки через n8n в Telegram."
-  accent="mint"
-  image={image}
->
-  <p slot="intro" class="mt-4 max-w-3xl text-lg text-text/70">
-    Сайт для практики массажа и реабилитации в Москве — не демо и не шаблон, а
-    действующий коммерческий проект. Здесь видно то, что обычно скрыто под
-    капотом: от ручной вёрстки до автоматизации заявок и юридической
-    упаковки.
-  </p>
+<Layout title={title} description={description} image={cover} type="article">
+  <nav aria-label="Навигация" class="mx-auto max-w-6xl px-4 pt-8 text-sm text-text/50 sm:px-6 lg:px-8">
+    <a href="/" class="hover:text-text">Главная</a>
+    <span class="mx-2">/</span>
+    <a href="/#portfolio" class="hover:text-text">Кейсы</a>
+    <span class="mx-2">/</span>
+    <span class="text-text/70">Система частной практики</span>
+  </nav>
 
-  <a
-    href="https://massash.com/"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="mt-8 inline-flex items-center gap-2 text-lg font-medium text-mint hover:underline"
-  >
-    Смотреть сайт massash.com →
-  </a>
-
-  <p class="mt-12 max-w-3xl text-text/70">
-    Сложный функционал коммерческого проекта реализован через простые,
-    легковесные решения — без лишнего кода и избыточных зависимостей.
-  </p>
-
-  <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
-    <div>
-      <h2 class="text-2xl font-bold">Готово и работает</h2>
-      <ul class="mt-4 space-y-3 text-text/70">
-        <li class="flex gap-3">
-          <span class="mt-1 text-mint">●</span>
-          <span>Сайт написан вручную на HTML/CSS/JS. Отказ от тяжёлых конструкторов и CMS обеспечивает максимальную скорость загрузки и независимость проекта</span>
-        </li>
-        <li class="flex gap-3">
-          <span class="mt-1 text-mint">●</span>
-          <span>Интеграция с Авито и Яндекс.Услугами, реальные отзывы клиентов, онлайн-запись</span>
-        </li>
-        <li class="flex gap-3">
-          <span class="mt-1 text-mint">●</span>
-          <span>Кастомные Python-скрипты (generate.py, fix_crosssell_pricelist.py) генерируют HTML-страницы из шаблонов и автоматизируют рутину: пакетное обновление прайсов и перекрёстных ссылок экономит часы монотонного труда и страхует от человеческого фактора</span>
-        </li>
-        <li class="flex gap-3">
-          <span class="mt-1 text-mint">●</span>
-          <span>Мгновенное уведомление в Telegram через n8n исключает потерю лидов и ускоряет ответ клиенту, а параллельная выгрузка в Google Таблицы автоматически формирует чистую клиентскую базу без ручного ввода</span>
-        </li>
-        <li class="flex gap-3">
-          <span class="mt-1 text-mint">●</span>
-          <span>Юридическая упаковка: оферта, политика конфиденциальности, реквизиты ИП</span>
-        </li>
-      </ul>
+  <!-- 1. Первый экран -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+      <div>
+        <p class="text-sm font-semibold tracking-wide text-text/50 uppercase">Кейс</p>
+        <h1 class="mt-3 text-3xl font-extrabold sm:text-4xl">Цифровая система частной практики: сайт снаружи, рабочая система внутри</h1>
+        <p class="mt-4 text-lg text-text/70">
+          massash.com приводит клиентов. За сайтом стоит система, по которой специалист по реабилитации готовится к каждой встрече, ведёт
+          записи и вовремя замечает, когда нужен врач. Собрана и работает на собственной практике.
+        </p>
+        <ul class="mt-5 flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2">
+          {chips.map((c) => <li class="rounded-full bg-mint/20 px-3 py-1 text-xs font-medium text-text/80 sm:px-4 sm:py-1.5 sm:text-sm">{c}</li>)}
+        </ul>
+        <div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:gap-4">
+          <CTAButton href="#contact" variant="primary" class="w-full sm:w-auto">Обсудить такую систему</CTAButton>
+          <CTAButton href="https://massash.com/" variant="secondary" class="w-full sm:w-auto">Смотреть сайт massash.com →</CTAButton>
+        </div>
+      </div>
+      <div>
+        <div class="relative rounded-3xl bg-mint/20 p-5 pb-16 sm:p-8 sm:pb-20">
+          <BrowserFrame src={screen} alt="Главная страница сайта massash.com: заголовок, кнопка записи и фотография специалиста" class="w-[88%]" />
+          <div class="absolute right-3 bottom-3 w-72 origin-bottom-right scale-[0.48] sm:right-6 sm:bottom-5 sm:scale-[0.6]">
+            <PhoneMock caption={false} class="w-72" />
+          </div>
+        </div>
+        <p class="mt-3 text-sm text-text/60">Снаружи — сайт, внутри — карточка клиента на телефоне (макет, выдуманный пример).</p>
+      </div>
     </div>
-    <div>
-      <h2 class="text-2xl font-bold">Roadmap</h2>
-      <ul class="mt-4 space-y-3 text-text/70">
-        <li class="flex gap-3">
-          <span class="mt-1 text-terracotta">→</span>
-          <span>Личный кабинет специалиста (история сеансов, программы восстановления, напоминания)</span>
-        </li>
-        <li class="flex gap-3">
-          <span class="mt-1 text-terracotta">→</span>
-          <span>Запуск маркетплейса: личные кабинеты и каталог специалистов</span>
-        </li>
-      </ul>
-    </div>
-  </div>
+  </section>
 
-  <div class="mt-12 max-w-3xl rounded-r-xl border-l-4 border-mint bg-mint/5 p-6">
-    <h2 class="text-2xl font-bold">Масштабирование</h2>
-    <p class="mt-3 text-text/80">
-      Подобный цикл веб-разработки и автоматизации подходит для сферы услуг,
-      частных практик и локальных бизнесов, где важна скорость обработки
-      заявок без раздувания штата администраторов.
+  <!-- 2. Задача -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold">Что нужно частному специалисту</h2>
+    <p class="mt-4 max-w-3xl text-text/70">
+      Любой частный специалист — юрист, консультант, тренер, специалист по реабилитации — сам себе и маркетолог, и администратор, и
+      методист. На собственной практике мы закрыли три общие задачи:
     </p>
-  </div>
+    <ol class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {
+        tasks.map((t, i) => (
+          <li class="rounded-3xl bg-white/60 p-6 shadow-soft">
+            <span class="text-3xl font-extrabold text-mint">{i + 1}</span>
+            <h3 class="mt-2 text-lg font-bold">{t.title}</h3>
+            <p class="mt-2 text-text/70">{t.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
 
-  <LeadForm slot="cta" wrapped={false} formSource="digital.ezi.ru — Кейс: massash.com" title="Обсудить похожий проект" />
-</CaseLayout>
+  <!-- 3. Снаружи -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold">Снаружи: сайт, который приводит клиентов</h2>
+    <ul class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        outside.map((o) => (
+          <li class="rounded-3xl border border-text/10 bg-white/40 p-5">
+            <h3 class="text-lg font-bold">{o.title}</h3>
+            <p class="mt-2 text-text/70">{o.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- 4. Внутри -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold">Внутри: специалист решает, система помнит</h2>
+    <p class="mt-4 max-w-3xl text-text/70">
+      Главное в практике — квалификация и решения специалиста. Система их не заменяет. Она убирает то, что отнимает время и внимание: поиск
+      по бумагам, переписывание, «где-то я это читал».
+    </p>
+    <div class="mt-8 rounded-3xl bg-mint/10 p-5 sm:p-8">
+      <ArchDiagram />
+    </div>
+    <ul class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+      {
+        parts.map((p) => (
+          <li class="rounded-3xl bg-white/60 p-6 shadow-soft">
+            <p class="text-sm font-semibold tracking-wide text-mint uppercase">{p.label}</p>
+            <h3 class="mt-1 text-lg font-bold">{p.title}</h3>
+            <p class="mt-2 text-text/70">{p.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- 5. Как проходит работа -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold">Как проходит работа с клиентом</h2>
+    <div class="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[3fr_2fr]">
+      <ol class="order-2 ml-4 border-l-2 border-mint/40 lg:order-1">
+        {
+          steps.map((s, i) => (
+            <li class="relative pb-7 pl-8 last:pb-0">
+              <span class="absolute top-0 -left-[15px] flex h-7 w-7 items-center justify-center rounded-full bg-mint text-sm font-bold text-white">{i + 1}</span>
+              <h3 class="font-bold">{s.title}</h3>
+              <p class="mt-1 text-text/70">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="order-1 lg:sticky lg:top-24 lg:order-2 lg:self-start">
+        <PhoneMock />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Границы -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="rounded-r-3xl border-l-4 border-terracotta bg-terracotta/5 p-6 sm:p-8">
+      <h2 class="text-2xl font-bold">Границы: красные флаги, ИИ и данные</h2>
+      <ul class="mt-4 space-y-3 text-text/80">
+        {
+          limits.map((l) => (
+            <li class="flex gap-3">
+              <span class="mt-1 text-terracotta">●</span>
+              <span>
+                <span class="font-semibold text-text">{l.label}:</span> {l.text}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Для IT -->
+  <LimitsTech tech={tech} />
+
+  <!-- 8. Для кого -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold">Такую систему можно собрать под вашу практику</h2>
+    <p class="mt-4 max-w-3xl text-text/70">Переносим эту же архитектуру под ваши правила и источники:</p>
+    <ul class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {
+        forWhom.map((f) => (
+          <li class="rounded-3xl border-t-4 border-mint bg-white/60 p-6 shadow-soft">
+            <h3 class="text-xl font-bold">{f.who}</h3>
+            <p class="mt-2 text-text/70">{f.what}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-8 max-w-3xl text-text/80">Настраиваем базу знаний на компьютере и телефоне, ИИ для записей и сайт, если практике нужна витрина.</p>
+    <p class="mt-3 max-w-3xl text-sm text-text/60">Мы переносим подход, а не чужую методику: ваша база собирается из ваших знаний и источников.</p>
+  </section>
+
+  <LeadForm formSource="digital.ezi.ru — Кейс massash" title="Обсудить такую систему для вашей практики" />
+</Layout>
