@@ -18,7 +18,7 @@ const services = [
 ];
 ---
 
-<section id="services" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-10 sm:py-12 sm:px-6 lg:px-8">
+<section class="mx-auto max-w-6xl scroll-mt-20 px-4 py-10 sm:py-12 sm:px-6 lg:px-8">
   <h2 class="text-3xl font-bold">Для кого и что ещё делаем</h2>
   <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
     <div class="flex flex-col rounded-3xl bg-white/60 p-6 shadow-soft sm:p-8">
@@ -37,7 +37,9 @@ const services = [
         обсуждаем отдельно до старта.
       </p>
     </div>
-    <div class="flex flex-col rounded-3xl border border-text/10 bg-white/30 p-6 sm:p-8">
+    <div class="relative flex flex-col rounded-3xl border border-text/10 bg-white/30 p-6 sm:p-8">
+      <!-- Якорь меню «Услуги»: на телефоне — начало этой карточки, на компьютере — заголовок раздела над двумя карточками. -->
+      <span id="services" aria-hidden="true" class="pointer-events-none absolute -top-6 left-0 scroll-mt-20 md:-top-[4.25rem]"></span>
       <h3 class="text-xl font-bold">Доделаем под ваш запрос</h3>
       <ul class="mb-6 mt-4 list-disc space-y-3 pl-5 text-text/70 marker:text-terracotta">
         {services.map((item) => <li>{item}</li>)}

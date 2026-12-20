@@ -36,12 +36,12 @@ const accentShadow = {
   href={href}
   class={`block overflow-hidden rounded-3xl bg-white/60 shadow-soft transition-shadow duration-200 ${accentShadow[accent]}`}
 >
-  <div class={`relative w-full bg-mint/20 ${ratio === "3:2" ? "aspect-[3/2]" : "h-64"}`}>
+  <div class={`relative w-full bg-mint/20 ${ratio === "3:2" ? "@container aspect-[3/2]" : "h-64"}`}>
     {image && <Image src={image} alt={overlay || mock ? "" : title} class={`h-full w-full ${fit === "contain" ? "object-contain py-3" : "object-cover"}`} quality={90} />}
     {
       mock && (
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-          <div class={ratio === "3:2" ? "scale-[0.45] sm:scale-[0.55]" : "scale-[0.55]"}>
+          <div class={ratio === "3:2" ? "[&_figure]:w-64 scale-[0.28] @[16rem]:scale-[0.35] @[18rem]:scale-[0.40] @[20rem]:scale-[0.44] @[22rem]:scale-[0.48] @sm:scale-[0.54] @md:scale-[0.62] @lg:scale-[0.70] @xl:scale-[0.79] @2xl:scale-[0.88]" : "scale-[0.55]"}>
             <ExpertPhone />
           </div>
         </div>

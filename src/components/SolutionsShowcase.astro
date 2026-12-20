@@ -51,10 +51,10 @@ import ExpertPhone from "./solution/ExpertPhone.astro";
       href="/solutions/expert-assistant/"
       class="block overflow-hidden rounded-3xl bg-white/60 shadow-soft transition-shadow duration-200 hover:shadow-glow-mint"
     >
-      <div class="relative aspect-[3/2] w-full bg-mint/20">
+      <div class="@container relative aspect-[3/2] w-full bg-mint/20">
         <Image src={bgExpert} alt="" class="h-full w-full object-cover" quality={90} />
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-          <div class="scale-[0.45] sm:scale-[0.55]">
+          <div class="[&_figure]:w-64 scale-[0.28] @[16rem]:scale-[0.35] @[18rem]:scale-[0.40] @[20rem]:scale-[0.44] @[22rem]:scale-[0.48] @sm:scale-[0.54] @md:scale-[0.62] @lg:scale-[0.70] @xl:scale-[0.79] @2xl:scale-[0.88]">
             <ExpertPhone />
           </div>
         </div>
