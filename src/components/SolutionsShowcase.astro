@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+
+import bgAssistant from "../assets/images/home/bg-assistant.jpg";
+import phoneAnswer from "../assets/images/solutions/ai-assistant/phone-3-answer.jpg";
+---
+
+<section id="solutions" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-10 sm:py-12 sm:px-6 lg:px-8">
+  <h2 class="text-3xl font-bold">Готовые решения</h2>
+  <p class="mt-4 max-w-3xl text-lg text-text/70">
+    Основа уже собрана и проверена на демо-стенде. Мы адаптируем её под ваши документы и роли и
+    запускаем на команде.
+  </p>
+
+  <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-[1.5fr_1fr]">
+    <a
+      href="/solutions/ai-assistant/"
+      class="block overflow-hidden rounded-3xl bg-white/60 shadow-soft transition-shadow duration-200 hover:shadow-glow-mint"
+    >
+      <div class="relative aspect-[3/2] w-full bg-mint/35 md:aspect-[2/1]">
+        <Image src={bgAssistant} alt="" class="h-full w-full object-cover" quality={90} />
+        <div class="absolute inset-0 flex items-center justify-center px-6 py-5">
+          <Image
+            src={phoneAnswer}
+            alt="Телефон мастера: помощник «Регламенты и ТБ» отвечает, с какой высоты нужна страховка, и называет инструкцию по технике безопасности"
+            class="max-h-full w-auto rounded-[1.25rem] border-[5px] border-text/80 shadow-soft"
+            widths={[300, 600]}
+            sizes="300px"
+            quality={90}
+          />
+        </div>
+      </div>
+      <div class="p-6">
+        <p class="text-sm font-medium text-text/50">Показан на примере сервисной компании «СервисДом»</p>
+        <h3 class="mt-1 text-xl font-bold">ИИ-помощник по документам компании</h3>
+        <p class="mt-2 text-sm text-text/70">
+          Сотрудники спрашивают помощника, а не старших. Ответ по вашим регламентам со ссылкой на
+          документ-источник, доступ по должностям, ведущие мировые модели без VPN и личных аккаунтов.
+        </p>
+        <p class="mt-3 text-sm font-semibold text-text">
+          Пилот — от нескольких дней и от 20 000 ₽.{" "}
+          <span class="font-normal text-text/60">Срок зависит от объёма документов и числа ролей.</span>
+        </p>
+        <span class="mt-4 inline-block text-sm font-semibold text-terracotta">Подробнее →</span>
+      </div>
+    </a>
+
+    <a
+      href="#contact"
+      class="flex flex-col justify-center rounded-3xl border-2 border-dashed border-text/15 p-8 transition-shadow duration-200 hover:shadow-soft"
+    >
+      <h3 class="text-xl font-bold">Решение под ваши процессы</h3>
+      <p class="mt-2 text-sm text-text/70">
+        Подходящего готового нет? Соберём на той же основе под вашу задачу.
+      </p>
+      <span class="mt-4 text-sm font-semibold text-terracotta">Обсудить →</span>
+    </a>
+  </div>
+</section>

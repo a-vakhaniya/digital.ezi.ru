@@ -1,34 +1,34 @@
 ---
 import { Image } from "astro:assets";
 import CTAButton from "./CTAButton.astro";
-import heroCover from "../assets/images/hero-cover.png";
+import heroCover from "../assets/images/hero-studio.jpg";
 ---
 
-<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-  <div class="flex flex-col items-stretch gap-10 lg:flex-row lg:items-start">
-    <div class="order-2 flex-1 text-center lg:order-none lg:text-left">
-      <h1 class="text-3xl font-extrabold sm:text-4xl">
-        Переводим язык вашего бизнеса в работающую цифровую систему
+<section class="mx-auto max-w-6xl px-4 py-10 sm:py-12 sm:px-6 lg:px-8">
+  <div class="flex flex-col items-stretch gap-10 lg:flex-row lg:items-stretch">
+    <div class="order-2 flex-1 text-center lg:order-none lg:flex-[1.15] lg:text-left">
+      <h1 class="text-3xl font-extrabold leading-[1.15] sm:text-4xl">
+        Готовые ИИ-решения для бизнеса и экспертов — настроенные под ваши процессы
       </h1>
       <p class="mt-4 text-lg text-text/70">
-        Ваш бизнес тонет в рутине, а заявки теряются в переписках? Находим узкие места в
-        процессах, избавляем от рутины и лишней нагрузки на команду — и выстраиваем порядок через
-        ИИ и автоматизацию.
+        Не пишем сложный софт с нуля: берём проверенную основу, находим узкие места и
+        дорабатываем решение под ваши документы, роли и методы работы. Начинаем с короткого
+        пилота.
       </p>
       <div class="mt-8 flex flex-col gap-4 lg:flex-row lg:justify-start">
-        <CTAButton href="#contact" variant="primary" class="w-full lg:w-auto">Обсудить задачу</CTAButton>
-        <CTAButton href="#portfolio" variant="secondary" class="w-full lg:w-auto">Смотреть кейсы</CTAButton>
+        <CTAButton href="/solutions/" variant="primary" class="w-full lg:w-auto">Смотреть готовые решения</CTAButton>
+        <CTAButton href="#contact" variant="secondary" class="w-full lg:w-auto">Обсудить задачу</CTAButton>
       </div>
       <p class="mt-3 text-base text-text/50">
-        Начнём с бесплатного экспресс-аудита ваших процессов
+        Покажем демо-стенд вживую и разберём вашу задачу за 20 минут — бесплатно.
       </p>
     </div>
     <div class="order-1 flex-1 lg:order-none">
-      <div class="aspect-[43/24] w-full overflow-hidden rounded-3xl bg-mint/20 shadow-soft">
+      <div class="aspect-[43/24] w-full overflow-hidden rounded-3xl bg-mint/20 shadow-soft lg:aspect-auto lg:h-full lg:min-h-[26rem]">
         <Image
           src={heroCover}
-          alt="digital.ezi"
-          class="h-full w-full object-cover"
+          alt="Матовые цветные модули с ползунками, вставленные в общую подложку: готовое решение, настроенное под задачу"
+          class="h-full w-full object-cover lg:object-[30%_center]"
           widths={[400, 800, 1200]}
           sizes="(min-width: 1024px) 50vw, 100vw"
           quality={90}

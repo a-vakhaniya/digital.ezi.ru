@@ -1,47 +1,62 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
+import SolutionsShowcase from "../components/SolutionsShowcase.astro";
 import BusinessTranslator from "../components/BusinessTranslator.astro";
 import PortfolioCard from "../components/PortfolioCard.astro";
 import TechStack from "../components/TechStack.astro";
+import HowWeWork from "../components/HowWeWork.astro";
 import ForWhom from "../components/ForWhom.astro";
 import LeadForm from "../components/LeadForm.astro";
-import massashImage from "../assets/images/case1-massash.png";
-import eziEducationImage from "../assets/images/case2-ezi-education.png";
-import rehabilitationImage from "../assets/images/case3-rehabilitation.png";
+import massashBg from "../assets/images/home/bg-massash.jpg";
+import massashScreen from "../assets/images/home/massash-screen.jpg";
+import eziFormatsImage from "../assets/images/home/edu-formats.jpg";
+import servisdomBg from "../assets/images/home/bg-servisdom.jpg";
+import servisdomPhone from "../assets/images/solutions/ai-assistant/phone-2-home.jpg";
 ---
 
 <Layout>
   <Hero />
-  <ForWhom />
+  <SolutionsShowcase />
+  <HowWeWork />
   <BusinessTranslator />
+  <ForWhom />
 
-  <section id="portfolio" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 lg:px-8">
-    <h2 class="text-3xl font-bold">Портфолио</h2>
+  <section id="portfolio" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-10 sm:py-12 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold">Кейсы</h2>
     <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
       <PortfolioCard
-        title="Сайты, которые работают"
-        subtitle="massash.com — коммерческий сайт"
-        description="Написан вручную, без конструкторов. Интеграции с Авито и Яндекс.Услугами, автоматизация заявок через n8n, полная юридическая упаковка."
+        title="Цифровая система частной практики"
+        subtitle="massash.com + рабочая система специалиста"
+        description="Сайт, написанный вручную; заявки с сайта, Авито и Яндекс.Услуг; юридическая упаковка — и рабочая система специалиста: от выписки врача к карте клиента и журналу сессий с помощью ИИ. Проверено на собственной практике."
         href="/cases/massash/"
-        image={massashImage}
+        image={massashBg}
+        overlay={massashScreen}
+        overlayKind="browser"
+        overlayAlt="Первый экран сайта massash.com: заголовок «Массаж и реабилитация на дому в Москве», кнопки записи и фото специалиста"
+        ratio="3:2"
         accent="mint"
       />
       <PortfolioCard
-        title="Один источник — три формата"
-        subtitle="EZI.Образование — архитектура ИИ-пайплайна"
-        description="Методология, которая превращает лекцию в конспект, аудио-пересказ и презентацию по единой логике. Продемонстрировано на 5 уроках."
-        href="/cases/ezi-education/"
-        image={eziEducationImage}
-        accent="terracotta"
+        title="Корпоративный ИИ-помощник: как собран и проверен"
+        subtitle="Демо-стенд «СервисДом»"
+        description="7 баз знаний, 31 документ, 3 роли. 80 из 80 автоматических проверок доступа, 18–20 верных ответов из 20 на тестовом наборе. Свой сервер, вход только по учёткам, отчёт о расходе по каждому сотруднику."
+        href="/solutions/ai-assistant/#tech"
+        image={servisdomBg}
+        overlay={servisdomPhone}
+        overlayKind="phone"
+        overlayAlt="Стартовый экран ИИ-помощника «Регламенты и ТБ» на телефоне: поле вопроса и три подсказки"
+        ratio="3:2"
+        accent="sand"
       />
       <PortfolioCard
-        title="ИИ там, где важна точность"
-        subtitle="ИИ в профессиональной практике — документирование реабилитации"
-        description="От выписки врача — к карте пациента, протоколу сессий и журналу динамики. Система не заменяет врача и не ставит диагнозы — она структурирует работу специалиста."
-        href="/cases/rehabilitation/"
-        image={rehabilitationImage}
-        accent="lavender"
+        title="Один источник — три формата"
+        subtitle="EZI.Образование"
+        description="ИИ-сценарий для обучения и экспертного контента: одна запись лекции или инструктажа превращается в конспект, аудио-выжимку и презентацию по единой структуре. Показано на 5 уроках."
+        href="/cases/ezi-education/"
+        image={eziFormatsImage}
+        ratio="3:2"
+        accent="terracotta"
       />
     </div>
   </section>

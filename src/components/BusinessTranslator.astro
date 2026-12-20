@@ -1,51 +1,40 @@
 ---
-import { Image } from "astro:assets";
-import businessTranslatorIcons from "../assets/images/business-translator-icons.png";
-
 const pairs = [
   {
-    says: "«Мы вроде работаем, но не понимаем, где именно теряем время и деньги — в отчётах, в переписке, в ручных процессах».",
-    does: "Разбираем процессы по шагам, находим узкие места и точки, где автоматизация даст максимальный эффект — до того, как что-то внедрять.",
+    says: "«Регламентов много, но сотрудники всё равно звонят старшим».",
+    does: "Собираем документы в базу, по которой отвечает ИИ-помощник: со ссылкой на источник и с доступом по должностям.",
+    link: { label: "Готовое решение →", href: "/solutions/ai-assistant/" },
   },
   {
-    says: "«Менеджеры зарываются в ручных отчётах, а заявки теряются в мессенджерах».",
-    does: "Настраиваем приём и обработку заявок, автоматическую отправку данных в CRM и сводки без ручного сбора — без необходимости расширять штат администраторов под растущий поток обращений.",
+    says: "«Менеджеры тонут в ручных отчётах, а заявки теряются в мессенджерах».",
+    does: "Собираем заявки с сайта и мессенджеров в один поток, передаём в CRM и Telegram, сводки собираются сами — меньше ручной рутины и потерянных обращений.",
   },
   {
-    says: "«У нас тонны регламентов и материалов, но сотрудники ничего не могут в них найти».",
-    does: "Собираем разрозненные материалы в единую структурированную базу с быстрым поиском.",
+    says: "«Хотим внедрить ИИ, но непонятно, с чего начать и что реально даст пользу».",
+    does: "Разбираем рутину по шагам и показываем, где автоматизация даст пользу, а где она не нужна.",
   },
 ];
 ---
 
-<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+<section class="mx-auto max-w-6xl px-4 py-10 sm:py-12 sm:px-6 lg:px-8">
   <h2 class="text-3xl font-bold">Вы ставите задачу на языке бизнеса — мы собираем её в цифре</h2>
-
-  <div class="mt-8 flex flex-col gap-8 lg:flex-row lg:items-start">
-    <div class="w-full shrink-0 overflow-hidden rounded-3xl bg-mint/20 shadow-soft lg:mx-0 lg:w-[42%]">
-      <Image
-        src={businessTranslatorIcons}
-        alt="Три иконки: анализ процессов, автоматизация заявок и CRM, структурирование базы знаний"
-        class="w-full object-contain"
-        widths={[300, 600, 900]}
-        sizes="(min-width: 1024px) 42vw, 100vw"
-        quality={90}
-      />
-    </div>
-
-    <div class="space-y-6">
-      {
-        pairs.map((pair) => (
-          <div class="space-y-2">
-            <p class="text-text/70">
-              <strong class="font-bold text-text">Бизнес говорит:</strong> {pair.says}
-            </p>
-            <p class="text-text/70">
-              <strong class="font-bold text-text">Мы делаем:</strong> {pair.does}
-            </p>
-          </div>
-        ))
-      }
-    </div>
+  <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+    {
+      pairs.map((pair) => (
+        <div class="flex flex-col rounded-3xl bg-white/60 p-6 shadow-soft">
+          <p class="text-text/70">
+            <strong class="font-bold text-text">Бизнес говорит:</strong> {pair.says}
+          </p>
+          <p class="mt-4 border-t border-text/10 pt-4 text-text/70">
+            <strong class="font-bold text-text">Мы делаем:</strong> {pair.does}
+          </p>
+          {pair.link && (
+            <a href={pair.link.href} class="mt-auto pt-4 text-sm font-semibold text-terracotta">
+              {pair.link.label}
+            </a>
+          )}
+        </div>
+      ))
+    }
   </div>
 </section>

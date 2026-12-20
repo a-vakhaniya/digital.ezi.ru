@@ -5,9 +5,9 @@ export const SITE = {
   name: "digital.ezi",
   url: "https://digital.ezi.ru",
   locale: "ru_RU",
-  defaultTitle: "digital.ezi — ИИ и автоматизация для бизнеса",
+  defaultTitle: "digital.ezi — готовые ИИ-решения для бизнеса и экспертов",
   defaultDescription:
-    "Студия digital.ezi: находим узкие места в процессах и выстраиваем порядок через ИИ и автоматизацию. Готовые решения, внедрение и поддержка.",
+    "Студия digital.ezi: готовые ИИ-решения под ваши процессы — помощник по документам компании, автоматизация заявок, интеграции. Пилот — от нескольких дней.",
   legalName: "ИП Вахания Александр Петрович",
   inn: "504410052123",
   email: "digital.ezi.ru@gmail.com",
@@ -22,7 +22,7 @@ export type NavItem = { label: string; anchor?: string; href?: string };
 
 export const NAV: NavItem[] = [
   { label: "Готовые решения", href: "/solutions/" },
+  { label: "Услуги", anchor: "services" },
   { label: "Кейсы", anchor: "portfolio" },
-  { label: "Для кого", anchor: "for-who" },
   { label: "Контакты", anchor: "contact" },
 ];
