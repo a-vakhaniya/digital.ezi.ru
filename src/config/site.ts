@@ -21,6 +21,7 @@ export const SITE = {
 export type NavItem = { label: string; anchor?: string; href?: string };
 
 export const NAV: NavItem[] = [
+  { label: "Готовые решения", href: "/solutions/" },
   { label: "Кейсы", anchor: "portfolio" },
   { label: "Для кого", anchor: "for-who" },
   { label: "Контакты", anchor: "contact" },

@@ -1,5 +1,6 @@
 ---
 import CTAButton from "./CTAButton.astro";
+import { SITE } from "../config/site";
 
 interface Props {
   formSource?: string;
@@ -58,6 +59,11 @@ const wrapperClass = wrapped ? "mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-
       </div>
 
       <p class="lead-form-status text-sm sm:col-span-2" role="status"></p>
+
+      <p class="text-sm text-text/70 sm:col-span-2">
+        Или напишите напрямую в
+        <a href={SITE.telegram} target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-text">Telegram</a>.
+      </p>
     </form>
   </div>
 </Wrapper>

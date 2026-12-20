@@ -1,0 +1,17 @@
+---
+import { getCollection, render } from "astro:content";
+import SolutionLayout from "../../layouts/SolutionLayout.astro";
+
+export async function getStaticPaths() {
+  // Черновики (draft: true) собираются только локально и на сайт не попадают.
+  const entries = await getCollection("solutions", ({ data }) => import.meta.env.DEV || !data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<SolutionLayout entry={entry}>
+  <Content />
+</SolutionLayout>

@@ -1,0 +1,56 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import PortfolioCard from "../../components/PortfolioCard.astro";
+import LeadForm from "../../components/LeadForm.astro";
+
+const solutions = (await getCollection("solutions", ({ data }) => import.meta.env.DEV || !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Layout
+  title="Готовые решения для бизнеса"
+  description="Готовые решения digital.ezi: собранные и проверенные ИИ-инструменты для бизнеса, которые настраиваются под документы и процессы вашей компании."
+>
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-extrabold sm:text-4xl">Готовые решения для бизнеса</h1>
+    <p class="mt-4 max-w-3xl text-lg text-text/70">
+      Не разработка с нуля, а собранные и проверенные решения. Показываем, как они работают, и настраиваем под
+      документы, роли и процессы вашей компании.
+    </p>
+
+    {
+      solutions.length > 0 ? (
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {solutions.map((s) => (
+            <PortfolioCard
+              title={s.data.title}
+              subtitle={s.data.draft ? "Черновик — виден только локально" : s.data.hero.eyebrow}
+              description={s.data.summary}
+              href={`/solutions/${s.id}/`}
+              image={s.data.cover}
+              accent={s.data.accent}
+            />
+          ))}
+          <a
+            href="#contact"
+            class="flex flex-col justify-center rounded-3xl border-2 border-dashed border-text/15 p-8 transition-shadow duration-200 hover:shadow-soft"
+          >
+            <h3 class="text-xl font-bold">Решение под ваши процессы</h3>
+            <p class="mt-2 text-sm text-text/70">
+              Берём ваши документы, роли и рутину и собираем помощника или автоматизацию под вашу задачу. Начинаем с
+              разбора процессов: часто уже на нём находятся места, где регламенты недоговаривают или спорят друг с
+              другом.
+            </p>
+            <span class="mt-4 text-sm font-semibold text-terracotta">Обсудить задачу →</span>
+          </a>
+        </div>
+      ) : (
+        <p class="mt-10 text-text/70">Первые решения скоро появятся здесь. Пока можно обсудить вашу задачу.</p>
+      )
+    }
+  </section>
+
+  <LeadForm formSource="digital.ezi.ru — Готовые решения" title="Нужно решение под вашу задачу?" />
+</Layout>

@@ -1,0 +1,48 @@
+---
+import { accentSoftBg, type Accent } from "./accent";
+
+interface Props {
+  title: string;
+  lead?: string;
+  headers: string[];
+  rows: string[][];
+  highlightColumn?: number;
+  note?: string;
+  accent: Accent;
+}
+
+const { title, lead, headers, rows, highlightColumn, note, accent } = Astro.props;
+// Подсвеченная колонка («наше решение»): фон акцента, тёмный и плотный текст.
+const hl = (i: number) => (i === highlightColumn ? `${accentSoftBg[accent]} !text-text font-semibold` : "");
+---
+
+<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+  <h2 class="text-3xl font-bold">{title}</h2>
+  {lead && <p class="mt-4 max-w-3xl text-lg text-text/70">{lead}</p>}
+
+  <div class="mt-8 overflow-x-auto rounded-3xl bg-white/60 shadow-soft">
+    <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+      <thead>
+        <tr class="border-b border-text/10">
+          {headers.map((h, i) => <th scope="col" class={`p-4 font-bold text-text ${hl(i)}`}>{h}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row) => (
+            <tr class="border-b border-text/5 last:border-0">
+              {row.map((cell, i) =>
+                i === 0 ? (
+                  <th scope="row" class={`p-4 font-semibold text-text ${hl(i)}`}>{cell}</th>
+                ) : (
+                  <td class={`p-4 text-text/70 ${hl(i)}`}>{cell}</td>
+                ),
+              )}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  {note && <p class="mt-4 max-w-3xl text-text/70">{note}</p>}
+</section>
