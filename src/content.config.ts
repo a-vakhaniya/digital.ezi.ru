@@ -57,6 +57,8 @@ const solutions = defineCollection({
         chips: z.array(z.string()).optional(),
         /** Вместо снимка показать макет телефона кодом (карточка выдуманного клиента эксперта). */
         mock: z.boolean().default(false),
+        /** Фоновая иллюстрация под макетом телефона (ниша в центре под телефон). */
+        mockBg: image().optional(),
         /** Картинка первого экрана, если нужна другая, чем обложка (cover идёт в карточки и превью ссылок). full — полный снимок для увеличения. */
         image: z
           .object({ src: image(), full: image().optional(), alt: z.string(), /** Снимок с телефона: показать в рамке телефона. */ phone: z.boolean().default(false) })

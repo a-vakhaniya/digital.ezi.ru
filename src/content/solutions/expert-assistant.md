@@ -9,6 +9,8 @@ summary: "Для консультанта и любого специалиста
 order: 2
 draft: false
 accent: mint
+cover: "../../assets/images/solutions/expert-assistant/hero-tiles.jpg"
+coverAlt: "Матовая плита с цветными модулями и картотекой папок, в центре пустая ниша под экран телефона"
 
 hero:
   eyebrow: "Готовые решения · Помощник для частного эксперта"
@@ -26,6 +28,7 @@ hero:
     label: "Для IT-специалистов: что под капотом ↓"
     href: "#tech"
   mock: true
+  mockBg: "../../assets/images/solutions/expert-assistant/hero-tiles.jpg"
 
 pains:
   title: "Знакомо?"

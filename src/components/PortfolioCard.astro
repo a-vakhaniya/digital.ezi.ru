@@ -1,6 +1,7 @@
 ---
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
+import ExpertPhone from "./solution/ExpertPhone.astro";
 
 interface Props {
   title: string;
@@ -15,11 +16,13 @@ interface Props {
   overlay?: ImageMetadata;
   overlayKind?: "phone" | "browser";
   overlayAlt?: string;
+  /** Макет телефона кодом (карточка клиента эксперта) поверх фоновой картинки. */
+  mock?: boolean;
   /** 3:2 — единый формат обложек на главной; по умолчанию фиксированная высота. */
   ratio?: "default" | "3:2";
 }
 
-const { title, subtitle, description, href, image, accent = "mint", fit = "cover", overlay, overlayKind = "phone", overlayAlt = "", ratio = "default" } = Astro.props;
+const { title, subtitle, description, href, image, accent = "mint", fit = "cover", overlay, overlayKind = "phone", overlayAlt = "", mock = false, ratio = "default" } = Astro.props;
 
 const accentShadow = {
   mint: "hover:shadow-glow-mint",
@@ -34,7 +37,16 @@ const accentShadow = {
   class={`block overflow-hidden rounded-3xl bg-white/60 shadow-soft transition-shadow duration-200 ${accentShadow[accent]}`}
 >
   <div class={`relative w-full bg-mint/20 ${ratio === "3:2" ? "aspect-[3/2]" : "h-64"}`}>
-    {image && <Image src={image} alt={overlay ? "" : title} class={`h-full w-full ${fit === "contain" ? "object-contain py-3" : "object-cover"}`} quality={90} />}
+    {image && <Image src={image} alt={overlay || mock ? "" : title} class={`h-full w-full ${fit === "contain" ? "object-contain py-3" : "object-cover"}`} quality={90} />}
+    {
+      mock && (
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+          <div class={ratio === "3:2" ? "scale-[0.45] sm:scale-[0.55]" : "scale-[0.55]"}>
+            <ExpertPhone />
+          </div>
+        </div>
+      )
+    }
     {
       overlay && (
         <div class="absolute inset-0 flex items-center justify-center px-6 py-5">

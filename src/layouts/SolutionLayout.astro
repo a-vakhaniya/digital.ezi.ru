@@ -64,7 +64,7 @@ const service = {
 
   <SolutionHero
     {...d.hero}
-    cover={d.hero.image?.src ?? d.cover}
+    cover={d.hero.mock ? undefined : (d.hero.image?.src ?? d.cover)}
     coverFull={d.hero.image?.full}
     coverPhone={d.hero.image?.phone}
     coverAlt={d.hero.image?.alt ?? d.coverAlt}

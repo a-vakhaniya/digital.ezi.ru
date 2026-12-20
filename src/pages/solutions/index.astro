@@ -30,6 +30,7 @@ const solutions = (await getCollection("solutions", ({ data }) => import.meta.en
               description={s.data.summary}
               href={`/solutions/${s.id}/`}
               image={s.data.cover}
+              mock={s.data.hero.mock}
               accent={s.data.accent}
             />
           ))}
